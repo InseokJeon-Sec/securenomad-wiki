@@ -5,7 +5,11 @@ sidebar_position: 1
 description: AWS Certified AI Practitioner (AIF-C01) exam format and study roadmap
 ---
 
+import YouTube from '@site/src/components/YouTube';
+
 # AWS Certified AI Practitioner (AIF-C01)
+
+<YouTube id="b9BKx7EkTDk" title="AWS AI 자격증, 이 영상으로 시작하기 — AIF-C01 시험 전체 지도 | AWS AI 첫걸음 (AIF-C01) EP0" />
 
 > Full study content is in the Korean version.
 

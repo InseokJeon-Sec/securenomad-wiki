@@ -5,9 +5,13 @@ sidebar_position: 1
 description: AWS Certified AI Practitioner (AIF-C01) 시험 형식, 도메인 비중, 공부 로드맵
 ---
 
+import YouTube from '@site/src/components/YouTube';
+
 # AWS Certified AI Practitioner (AIF-C01) 개요
 
 AWS의 **입문(Foundational) 등급 AI 자격증**이다. 코드를 짜게 하기보다, **AI/ML·생성형 AI의 개념과 AWS 서비스의 용도, 그리고 책임 있는·안전한 사용**을 이해하는지를 묻는다. SAA-C03처럼 "요구사항 → 적합한 서비스/개념"을 연결하는 힘이 핵심이다.
+
+<YouTube id="b9BKx7EkTDk" title="AWS AI 자격증, 이 영상으로 시작하기 — AIF-C01 시험 전체 지도 | AWS AI 첫걸음 (AIF-C01) EP0" />
 
 ## 시험 정보 (한눈에)
 
