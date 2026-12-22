@@ -5,6 +5,8 @@ sidebar_position: 2
 description: AIF-C01 Domain 1 — AI/ML/딥러닝의 관계, 학습 유형, ML 파이프라인, AWS AI 서비스를 시험에 바로 쓰도록 정리한다
 ---
 
+import YouTube from '@site/src/components/YouTube';
+
 # Domain 1 — AI와 ML의 기초 (20%)
 
 :::tip 모르는 서비스·용어가 나오면
@@ -20,6 +22,10 @@ AI의 기본 개념과 용어, 그리고 **어떤 문제에 어떤 AWS 서비스
 ---
 
 ## 1.1 AI / ML / 딥러닝 / 생성형 AI — 포함 관계
+
+이 절의 내용은 영상으로도 볼 수 있다(EP1 · 용어 정리).
+
+<YouTube id="cH-fmtzipR8" title="AI·머신러닝·딥러닝·생성형 AI — 그림 한 장으로 끝내는 용어 정리 | AWS AI 첫걸음 (AIF-C01) EP1" />
 
 큰 원 안에 작은 원이 들어가는 **포함 관계**로 외운다.
 

@@ -56,6 +56,7 @@ AI(특히 LLM, 대규모 언어 모델)를 개념부터 정리한다. 수식 없
 - [OWASP LLM Top 10 ① (LLM01–05)](./deep-dive/owasp-llm-top10-llm01-05.md) — 전체 지도·인젝션·민감정보 노출·공급망·포이즈닝·출력 처리·방어 관점
 - [OWASP LLM Top 10 ② (LLM06–10)](./deep-dive/owasp-llm-top10-llm06-10.md) — 과도한 자율성·시스템 프롬프트 유출·벡터·임베딩 약점·잘못된 정보·무제한 소비·전체 매핑
 - [MITRE ATLAS (공격자 관점)](./deep-dive/mitre-atlas.md) — AI판 ATT&CK·전술 흐름·AI 특화 전술·공격 단계 분해·적대적 ML 4갈래·OWASP와 함께 쓰기
+- [실제 AI 공격 사례 해부 (방어 관점)](./deep-dive/ai-attack-case-studies.md) — 에이전트 자동 공격·LLMjacking·도구 설명 오염·개발자 토큰 탈취·공통 패턴·ATLAS 매핑·우선순위 대응
 
 ### 참고
 13. [모델·제공자 지형](./reference/13-model-landscape.md)

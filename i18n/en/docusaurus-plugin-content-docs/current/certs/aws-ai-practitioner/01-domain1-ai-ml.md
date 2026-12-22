@@ -5,7 +5,11 @@ sidebar_position: 2
 description: AIF-C01 Domain 1 study items
 ---
 
+import YouTube from '@site/src/components/YouTube';
+
 # Domain 1 — Fundamentals of AI and ML (20%)
+
+<YouTube id="cH-fmtzipR8" title="AI, ML, deep learning, generative AI — the four terms in one diagram | AWS AI First Steps (AIF-C01) EP1" />
 
 > Full content in the Korean version.
 
