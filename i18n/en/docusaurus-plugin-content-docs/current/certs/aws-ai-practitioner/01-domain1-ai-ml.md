@@ -11,6 +11,8 @@ import YouTube from '@site/src/components/YouTube';
 
 <YouTube id="cH-fmtzipR8" title="AI, ML, deep learning, generative AI — the four terms in one diagram | AWS AI First Steps (AIF-C01) EP1" />
 
+<YouTube id="bwdzFRQvVJI" title="How does machine learning learn — supervised, unsupervised, reinforcement; training vs inference | AWS AI First Steps (AIF-C01) EP2" />
+
 > Full content in the Korean version.
 
 - AI vs ML vs Deep Learning vs Generative AI (nesting relationship)

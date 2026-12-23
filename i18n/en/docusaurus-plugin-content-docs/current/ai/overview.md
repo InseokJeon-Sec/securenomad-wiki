@@ -57,6 +57,7 @@ AI (especially LLMs) organized from the concepts. No math; the focus is on under
 - [OWASP LLM Top 10 ② (LLM06–10)](/en/ai/deep-dive/owasp-llm-top10-llm06-10) — excessive agency · system prompt leakage · vector & embedding weaknesses · misinformation · unbounded consumption · full mapping
 - [MITRE ATLAS (attacker's view)](/en/ai/deep-dive/mitre-atlas) — ATT&CK for AI · tactic flow · AI-specific tactics · breaking attacks into stages · four adversarial-ML families · using it with OWASP
 - [Dissecting Real AI Attacks (defender's view)](/en/ai/deep-dive/ai-attack-case-studies) — agentic auto-attacks · LLMjacking · tool-description poisoning · developer-token theft · common patterns · ATLAS mapping · prioritized response
+- [Using AI for Defense (SOC automation)](/en/ai/deep-dive/ai-for-defense) — AI as a defensive tool · first-line work it does well · pros and cons · defensive AI as a target · staged trust design · adoption checklist
 
 ### Reference
 13. [Model & provider landscape](/en/ai/reference/model-landscape)
