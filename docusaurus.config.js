@@ -204,7 +204,7 @@ const config = {
           {type: 'docSidebar', sidebarId: 'certsSidebar', position: 'left', label: 'Certs'},
           {type: 'docSidebar', sidebarId: 'topicsSidebar', position: 'left', label: 'Topics'},
           {type: 'localeDropdown', position: 'right'},
-          {type: 'html', position: 'right', value: '<nav class="sn-sites" aria-label="SecureNomad 사이트"><a href="https://news.securenomad.kr/">News</a><a href="https://patch.securenomad.kr/">Patch First</a><a href="https://wiki.securenomad.kr/" aria-current="page">Wiki</a></nav>'},
+          {type: 'html', position: 'right', value: '<nav class="sn-sites" aria-label="SecureNomad 사이트"><a href="https://news.securenomad.kr/">News</a><a href="https://patch.securenomad.kr/">Patch First</a><a href="https://wiki.securenomad.kr/" aria-current="page">Wiki</a><a href="https://control.securenomad.kr/">Control</a></nav>'},
         ],
       },
       footer: {

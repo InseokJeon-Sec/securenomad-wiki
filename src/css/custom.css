@@ -457,3 +457,10 @@ code {
   height: 100%;
   border: 0;
 }
+
+/* 사이트 전환이 네 개가 되어(Control 추가) 아주 좁은 화면에서는 더 줄인다 */
+@media (max-width: 360px) {
+  .sn-sites a, .sn-sites a[aria-current] { padding: 3px 5px; font-size: 0.72rem; }
+}
+.navbar .sn-brand, .navbar .sn-brand__home { flex-shrink: 0; }
+.navbar .sn-brand img { width: 32px; min-width: 32px; }
