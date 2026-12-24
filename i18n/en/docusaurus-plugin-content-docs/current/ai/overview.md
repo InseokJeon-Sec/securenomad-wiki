@@ -59,6 +59,9 @@ AI (especially LLMs) organized from the concepts. No math; the focus is on under
 - [Dissecting Real AI Attacks (defender's view)](/en/ai/deep-dive/ai-attack-case-studies) — agentic auto-attacks · LLMjacking · tool-description poisoning · developer-token theft · common patterns · ATLAS mapping · prioritized response
 - [Using AI for Defense (SOC automation)](/en/ai/deep-dive/ai-for-defense) — AI as a defensive tool · first-line work it does well · pros and cons · defensive AI as a target · staged trust design · adoption checklist
 
+### Hands-on — Build It Yourself
+- [① Prompt-Injection Detection Rules](/en/ai/hands-on/prompt-injection-detection-rules) — input-signature + output-behavior two-axis design · weighted-sum routing · confusion-matrix evaluation · tuning loop (defense & detection only)
+
 ### Reference
 13. [Model & provider landscape](/en/ai/reference/model-landscape)
 14. [Glossary](/en/ai/reference/glossary)

@@ -59,6 +59,9 @@ AI(특히 LLM, 대규모 언어 모델)를 개념부터 정리한다. 수식 없
 - [실제 AI 공격 사례 해부 (방어 관점)](./deep-dive/ai-attack-case-studies.md) — 에이전트 자동 공격·LLMjacking·도구 설명 오염·개발자 토큰 탈취·공통 패턴·ATLAS 매핑·우선순위 대응
 - [AI를 방어에 쓰기 (SOC 자동화)](./deep-dive/ai-for-defense.md) — 방어 도구로서의 AI·잘하는 1차 작업·득과 실·방어용 AI도 표적·계단식 신뢰 설계·도입 체크리스트
 
+### 실전 — 직접 만들기
+- [① 프롬프트 인젝션 탐지 룰](./hands-on/prompt-injection-detection-rules.md) — 입력 시그니처+출력 행동 2축 설계·가중치 합산 라우팅·혼동행렬 평가·튜닝 루프 (방어·탐지 전용)
+
 ### 참고
 13. [모델·제공자 지형](./reference/13-model-landscape.md)
 14. [용어 사전](./reference/14-glossary.md)

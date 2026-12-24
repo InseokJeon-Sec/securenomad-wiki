@@ -13,6 +13,8 @@ import YouTube from '@site/src/components/YouTube';
 
 <YouTube id="bwdzFRQvVJI" title="How does machine learning learn — supervised, unsupervised, reinforcement; training vs inference | AWS AI First Steps (AIF-C01) EP2" />
 
+<YouTube id="qsdX2Us6A34" title="Data decides model performance — lifecycle, features, labels, overfitting | AWS AI First Steps (AIF-C01) EP3" />
+
 > Full content in the Korean version.
 
 - AI vs ML vs Deep Learning vs Generative AI (nesting relationship)
