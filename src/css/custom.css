@@ -401,6 +401,9 @@ code {
   color: var(--ifm-color-emphasis-700);
   margin-bottom: 1.6rem;
 }
+.notfound__more { margin: 1.6rem 0 0.2rem; font-weight: 650; }
+.notfound__sites { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.1rem; }
+.notfound__sites a { display: inline-flex; align-items: center; min-height: 40px; color: var(--ifm-color-emphasis-700); }
 
 /* ===== 상단 Patch First 링크 (외부 사이트 — 강조 pill + 외부 화살표 유지) ===== */
 /* ===== SecureNomad 사이트 전환 (News · Patch First · Wiki 공통, 2026-12) =====

@@ -245,4 +245,4 @@ A: 안전은 근거 검사의 미근거 진술 비율, 절별 초안-서명본 �
 
 ---
 
-*관련 챕터: [실시간 음성 에이전트](https://github.com/ombharatiya/ai-system-design-guide/blob/main/18-voice-and-audio-agents/01-realtime-voice-agents.md)(영문), [모델 분류](../02-model-landscape/01-model-taxonomy.md), [신뢰성 패턴](../13-reliability-and-safety/03-reliability-patterns.md)*
+*관련 챕터: [실시간 음성 에이전트](../18-voice-and-audio-agents/01-realtime-voice-agents.md), [모델 분류](../02-model-landscape/01-model-taxonomy.md), [신뢰성 패턴](../13-reliability-and-safety/03-reliability-patterns.md)*

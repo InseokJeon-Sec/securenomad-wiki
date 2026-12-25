@@ -33,6 +33,15 @@ export default function NotFoundContent({className}) {
         <Link className="button button--primary" to={home}>
           {en ? 'Back to home' : '홈으로'}
         </Link>
+        <p className="notfound__more">
+          <a href="https://securenomad.kr/#find">{en ? 'Search all of SecureNomad →' : 'SecureNomad 전체에서 찾기 →'}</a>
+        </p>
+        <nav className="notfound__sites" aria-label="SecureNomad">
+          <a href="https://news.securenomad.kr/">News</a>
+          <a href="https://patch.securenomad.kr/">Patch First</a>
+          <a href="https://control.securenomad.kr/">Control</a>
+          <a href="https://wiki.securenomad.kr/">Wiki</a>
+        </nav>
       </div>
     </main>
   );
