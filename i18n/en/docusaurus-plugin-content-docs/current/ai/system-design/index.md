@@ -17,7 +17,7 @@ optimization, and more).
 - **Original work**: [ombharatiya/ai-system-design-guide](https://github.com/ombharatiya/ai-system-design-guide)
 - **Original author / copyright**: © 2026 Om Bharatiya
 - **License**: MIT License (full text below) — translation, modification, and redistribution are permitted.
-- **Snapshot**: based on upstream commit `ed955b2` (2026-10-09)
+- **Snapshot**: based on upstream commit `ed955b2` (2026-10-09); chapters from 16-04 onward are based on `f0d75cc` (2026-12-23)
 - **Translation & editing**: SecureNomad. This is **not** an official translation reviewed or endorsed by the original author.
 - The upstream is a continuously updated "living" document; check the original repository for the latest content.
 

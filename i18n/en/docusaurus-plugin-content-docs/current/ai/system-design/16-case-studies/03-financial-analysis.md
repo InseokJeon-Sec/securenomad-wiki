@@ -515,4 +515,4 @@ Assumes ~200K tokens of source material per report (10-K, two 10-Qs, an earnings
 
 ---
 
-*Next: [Code Assistant Case Study](https://github.com/ombharatiya/ai-system-design-guide/blob/main/16-case-studies/04-code-assistant.md)*
+*Next: [Code Assistant Case Study](04-code-assistant.md)*

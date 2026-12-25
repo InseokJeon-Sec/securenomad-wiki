@@ -508,4 +508,4 @@ class HumanReviewQueue:
 
 ---
 
-*다음: [코드 어시스턴트 사례 연구](https://github.com/ombharatiya/ai-system-design-guide/blob/main/16-case-studies/04-code-assistant.md)(영문)*
+*다음: [코드 어시스턴트 사례 연구](04-code-assistant.md)*
