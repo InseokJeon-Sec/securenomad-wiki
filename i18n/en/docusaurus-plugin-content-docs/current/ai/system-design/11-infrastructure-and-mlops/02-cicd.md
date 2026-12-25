@@ -253,7 +253,7 @@ class LLMEvaluationStage:
         )
 ```
 
-Keep the eval harness portable. Hosted eval products churn like everything else: OpenAI Evals becomes read-only on October 31, 2026 and shuts down on November 30, with OpenAI pointing users to Promptfoo (MIT-licensed; it agreed in March to be acquired by OpenAI). Store datasets, graders and thresholds in your repo in a tool-neutral format so the gate survives a vendor change. For a worked example of the full gate, see the [eval-gated CI/CD case study](https://github.com/ombharatiya/ai-system-design-guide/blob/main/16-case-studies/18-eval-gated-cicd.md).
+Keep the eval harness portable. Hosted eval products churn like everything else: OpenAI Evals becomes read-only on October 31, 2026 and shuts down on November 30, with OpenAI pointing users to Promptfoo (MIT-licensed; it agreed in March to be acquired by OpenAI). Store datasets, graders and thresholds in your repo in a tool-neutral format so the gate survives a vendor change. For a worked example of the full gate, see the [eval-gated CI/CD case study](../16-case-studies/18-eval-gated-cicd.md).
 
 ### Stage 5: Supply-Chain and Agent-Config Gates
 

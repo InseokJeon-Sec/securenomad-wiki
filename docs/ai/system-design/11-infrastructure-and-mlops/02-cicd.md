@@ -248,7 +248,7 @@ class LLMEvaluationStage:
         )
 ```
 
-평가 하네스를 이식 가능하게 유지하라. 호스팅 평가 제품도 다른 모든 것처럼 churn한다: OpenAI Evals가 2026-10-31 읽기 전용이 되고 11-30 종료되며, OpenAI는 사용자를 Promptfoo(MIT 라이선스; 3월에 OpenAI 인수 합의)로 안내한다. 데이터셋·그레이더·임계값을 도구 중립 포맷으로 저장소에 두어 벤더 교체에도 게이트가 살아남게 하라. 전체 게이트의 실습 예는 [평가 게이트 CI/CD 사례 연구](https://github.com/ombharatiya/ai-system-design-guide/blob/main/16-case-studies/18-eval-gated-cicd.md)(영문) 참고.
+평가 하네스를 이식 가능하게 유지하라. 호스팅 평가 제품도 다른 모든 것처럼 churn한다: OpenAI Evals가 2026-10-31 읽기 전용이 되고 11-30 종료되며, OpenAI는 사용자를 Promptfoo(MIT 라이선스; 3월에 OpenAI 인수 합의)로 안내한다. 데이터셋·그레이더·임계값을 도구 중립 포맷으로 저장소에 두어 벤더 교체에도 게이트가 살아남게 하라. 전체 게이트의 실습 예는 [평가 게이트 CI/CD 사례 연구](../16-case-studies/18-eval-gated-cicd.md) 참고.
 
 ### Stage 5: 공급망·에이전트 설정 게이트
 

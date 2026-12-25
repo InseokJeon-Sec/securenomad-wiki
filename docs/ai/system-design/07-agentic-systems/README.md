@@ -68,7 +68,7 @@ flowchart LR
 
 ## 동반 장
 
-- [도구 사용과 컴퓨터 에이전트](https://github.com/ombharatiya/ai-system-design-guide/tree/main/17-tool-use-and-computer-agents)(영문)가 OpenClaw·Computer Use·도구-에이전트 지형으로 이 섹션 확장.
+- [도구 사용과 컴퓨터 에이전트](../17-tool-use-and-computer-agents/01-tool-use-landscape.md)가 OpenClaw·Computer Use·도구-에이전트 지형으로 이 섹션 확장.
 - [LangGraph 오케스트레이션](https://github.com/ombharatiya/ai-system-design-guide/blob/main/09-frameworks-and-tools/02-langgraph-orchestration.md)(영문)이 이 섹션 패턴의 가장 흔한 구현 프레임워크.
 - [에이전트 RAG](https://github.com/ombharatiya/ai-system-design-guide/blob/main/06-retrieval-systems/08-agentic-rag.md)(영문)가 에이전트와 검색 교차.
 - [신뢰성과 안전](https://github.com/ombharatiya/ai-system-design-guide/tree/main/13-reliability-and-safety)(영문)이 9장 샌드박싱 너머로 에이전트 안전 확장.

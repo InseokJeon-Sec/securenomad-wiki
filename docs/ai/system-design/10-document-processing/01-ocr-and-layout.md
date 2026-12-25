@@ -170,4 +170,4 @@ Cohere가 단일 테넌트 배포(Model Vault)도 판매, 50% GPU 활용서 API 
 
 ---
 
-*관련: [멀티모달 RAG](../06-retrieval-systems/12-multimodal-rag.md) | [사례 연구: 문서 인텔리전스](https://github.com/ombharatiya/ai-system-design-guide/blob/main/16-case-studies/10-document-intelligence.md)(영문)*
+*관련: [멀티모달 RAG](../06-retrieval-systems/12-multimodal-rag.md) | [사례 연구: 문서 인텔리전스](../16-case-studies/10-document-intelligence.md)*

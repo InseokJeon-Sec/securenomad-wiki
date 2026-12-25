@@ -50,7 +50,7 @@ LLM은 고유한 보안 과제를 들여온다:
 | LLM09 | Misinformation | 사용자가 그대로 행동하는 자신만만한 허위 출력 |
 | LLM10 | Unbounded Consumption | 서비스 거부·지갑 고갈(denial of wallet)·모델 추출 |
 
-에이전트에는 OWASP Top 10 for Agentic Applications (2026)을 함께 적용 — [안전과 거버넌스](https://github.com/ombharatiya/ai-system-design-guide/blob/main/17-tool-use-and-computer-agents/07-safety-and-governance.md#owasp-top-10-risks-for-agentic-ai)(영문) 참고.
+에이전트에는 OWASP Top 10 for Agentic Applications (2026)을 함께 적용 — [안전과 거버넌스](../17-tool-use-and-computer-agents/07-safety-and-governance.md) 참고.
 
 ---
 

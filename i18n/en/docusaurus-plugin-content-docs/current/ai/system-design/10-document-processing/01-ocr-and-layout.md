@@ -174,5 +174,5 @@ The design: self-host or use the specialist API for the bulk, validate every pag
 
 ---
 
-*Related: [Multi-Modal RAG](https://github.com/ombharatiya/ai-system-design-guide/blob/main/06-retrieval-systems/12-multimodal-rag.md) | [Case Study: Document Intelligence](https://github.com/ombharatiya/ai-system-design-guide/blob/main/16-case-studies/10-document-intelligence.md)*
+*Related: [Multi-Modal RAG](https://github.com/ombharatiya/ai-system-design-guide/blob/main/06-retrieval-systems/12-multimodal-rag.md) | [Case Study: Document Intelligence](../16-case-studies/10-document-intelligence.md)*
 

@@ -12,7 +12,7 @@ description: LLM 애플리케이션의 새로운 SQL 인젝션 — 직접·간�
 
 # 프롬프트 인젝션과 방어
 
-LLM이 애플리케이션의 "운영체제"가 되면서 프롬프트 인젝션은 새로운 "SQL 인젝션"이다. OWASP LLM Top 10의 1위 위험(LLM01:2025)이고, 현대 방어는 이를 프롬프트 작성이 아니라 아키텍처 관심사로 다룬다. 이 장은 기초를 다루고; 계층형 프로덕션 방어는 [LLM 보안](https://github.com/ombharatiya/ai-system-design-guide/blob/main/12-security-and-access/01-llm-security.md)(영문), 도구별 공격은 [안전과 거버넌스](https://github.com/ombharatiya/ai-system-design-guide/blob/main/17-tool-use-and-computer-agents/07-safety-and-governance.md)(영문)에 있다.
+LLM이 애플리케이션의 "운영체제"가 되면서 프롬프트 인젝션은 새로운 "SQL 인젝션"이다. OWASP LLM Top 10의 1위 위험(LLM01:2025)이고, 현대 방어는 이를 프롬프트 작성이 아니라 아키텍처 관심사로 다룬다. 이 장은 기초를 다루고; 계층형 프로덕션 방어는 [LLM 보안](https://github.com/ombharatiya/ai-system-design-guide/blob/main/12-security-and-access/01-llm-security.md)(영문), 도구별 공격은 [안전과 거버넌스](../17-tool-use-and-computer-agents/07-safety-and-governance.md)에 있다.
 
 ## 프롬프트 인젝션이란?
 

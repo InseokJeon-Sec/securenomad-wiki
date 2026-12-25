@@ -111,7 +111,7 @@ flowchart TD
 | **고객 지원** | GPT-6 Luna, Gemini 3.8 Flash(낮은 thinking), Claude Haiku 4.5 | 낮은 지연·비용; 어려운 티켓은 중간 티어로 에스컬레이션 |
 | **추론 / 디버그** | Claude Opus 5.5(high·xhigh), GPT-6 Astra, Claude Fable 5.1 | effort가 다이얼; 평가가 이득을 보일 때만 max 지불 |
 | **컴퓨터 사용** | Claude Opus 5.5, Gemini 3.8 Flash, GPT-6 Astra | OSWorld 2.0 리더보드(v2.1 전체): Opus 5 max effort, 이진 44.33%. 벤더 보고 부분 점수: Opus 5.5 81.8%, Astra 72.6%(서로·이진과 비교 불가) |
-| **음성 에이전트** | `gpt-live-1`, Gemini 3.8 Live, `gpt-realtime-2.1` | 분당·토큰당 과금 모델이 다름; [실시간 음성 에이전트](https://github.com/ombharatiya/ai-system-design-guide/blob/main/18-voice-and-audio-agents/01-realtime-voice-agents.md) 참고 |
+| **음성 에이전트** | `gpt-live-1`, Gemini 3.8 Live, `gpt-realtime-2.1` | 분당·토큰당 과금 모델이 다름; [실시간 음성 에이전트](../18-voice-and-audio-agents/01-realtime-voice-agents.md) 참고 |
 | **비디오 / 멀티모달** | 비디오·오디오엔 Gemini 3.8 Flash; 이미지 중심엔 GPT-6 Sol·Claude Opus 5.5 | Gemini는 텍스트·이미지·비디오·오디오·PDF 입력을 네이티브로; GPT-6 Sol·현재 Claude는 텍스트·이미지 입력, 오디오·비디오 없음 |
 | **프라이빗 에이전트** | GLM-5.3-Flash, MiMo-V2.6, Hy4 preview(오픈 가중치) | 가장 강력한 허용적 라이선스 에이전트 모델 |
 

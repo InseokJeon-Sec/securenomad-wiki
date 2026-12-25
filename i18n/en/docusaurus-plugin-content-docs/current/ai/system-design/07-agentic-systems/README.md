@@ -68,7 +68,7 @@ flowchart LR
 
 ## Companion Chapters
 
-- [Tool Use and Computer Agents](https://github.com/ombharatiya/ai-system-design-guide/tree/main/17-tool-use-and-computer-agents) extends this section with OpenClaw, Computer Use, and the tool-agent landscape.
+- [Tool Use and Computer Agents](../17-tool-use-and-computer-agents/01-tool-use-landscape.md) extends this section with OpenClaw, Computer Use, and the tool-agent landscape.
 - [LangGraph Orchestration](https://github.com/ombharatiya/ai-system-design-guide/blob/main/09-frameworks-and-tools/02-langgraph-orchestration.md) is the most common implementation framework for the patterns in this section.
 - [Agentic RAG](https://github.com/ombharatiya/ai-system-design-guide/blob/main/06-retrieval-systems/08-agentic-rag.md) intersects agents and retrieval.
 - [Reliability and Safety](https://github.com/ombharatiya/ai-system-design-guide/tree/main/13-reliability-and-safety) extends agentic safety beyond chapter 09's sandboxing.

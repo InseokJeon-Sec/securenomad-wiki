@@ -61,7 +61,7 @@ The current edition (2025) reorganized the original 2023 list: insecure plugin d
 | LLM09 | Misinformation | Confident false output that users act on |
 | LLM10 | Unbounded Consumption | Denial of service, denial of wallet, model extraction |
 
-For agents, pair it with the OWASP Top 10 for Agentic Applications (2026), covered in [Safety and Governance](https://github.com/ombharatiya/ai-system-design-guide/blob/main/17-tool-use-and-computer-agents/07-safety-and-governance.md#owasp-top-10-risks-for-agentic-ai).
+For agents, pair it with the OWASP Top 10 for Agentic Applications (2026), covered in [Safety and Governance](../17-tool-use-and-computer-agents/07-safety-and-governance.md).
 
 ---
 

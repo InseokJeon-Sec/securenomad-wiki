@@ -222,7 +222,7 @@ Voice moved off pure token billing in 2026. A voice agent's cost is now **minute
 | **xAI Grok voice** | $0.08/min plus $0.004 per text input | Flat per-minute speech-to-speech. xAI speech-to-text is $0.10 per hour (REST) or $0.20 per hour (streaming); TTS is $15 per 1M characters. |
 | **Bundled voice-agent platforms** | About $0.06-0.14/min plus telephony | Telnyx about $0.06 (vendor-reported), Deepgram Voice Agent $0.075 ($0.05 with your own LLM and TTS), ElevenLabs Agents $0.08 ($0.16 burst), Vapi $0.05 plus providers at cost (about $0.08-0.13 in total), Retell about $0.13 in a worked example, Bland $0.12-0.14. This is the bar a self-assembled pipeline has to beat. |
 
-For architecture tradeoffs between these options, see [Realtime Voice Agents](https://github.com/ombharatiya/ai-system-design-guide/blob/main/18-voice-and-audio-agents/01-realtime-voice-agents.md).
+For architecture tradeoffs between these options, see [Realtime Voice Agents](../18-voice-and-audio-agents/01-realtime-voice-agents.md).
 
 #### Embedding Models
 | Model | Cost / 1M tokens | Notes |

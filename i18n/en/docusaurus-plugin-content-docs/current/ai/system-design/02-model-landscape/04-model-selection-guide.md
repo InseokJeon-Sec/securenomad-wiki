@@ -122,7 +122,7 @@ Check the license before the benchmark. Several leading open models now carry re
 | **Customer Support** | GPT-6 Luna, Gemini 3.8 Flash (low thinking), Claude Haiku 4.5 | Low latency and cost; escalate hard tickets to a mid-tier model |
 | **Reasoning / Debug** | Claude Opus 5.5 (high or xhigh effort), GPT-6 Astra, Claude Fable 5.1 | Effort is the dial; pay for max only where evals show a gain |
 | **Computer Use** | Claude Opus 5.5, Gemini 3.8 Flash, GPT-6 Astra | OSWorld 2.0 leaderboard (v2.1 full set): Opus 5 at max effort, 44.33% binary. Vendor-reported partial scores: Opus 5.5 81.8%, Astra 72.6% (not comparable with each other or with binary) |
-| **Voice Agents** | `gpt-live-1`, Gemini 3.8 Live, `gpt-realtime-2.1` | Per-minute and per-token billing models differ; see [Realtime Voice Agents](https://github.com/ombharatiya/ai-system-design-guide/blob/main/18-voice-and-audio-agents/01-realtime-voice-agents.md) |
+| **Voice Agents** | `gpt-live-1`, Gemini 3.8 Live, `gpt-realtime-2.1` | Per-minute and per-token billing models differ; see [Realtime Voice Agents](../18-voice-and-audio-agents/01-realtime-voice-agents.md) |
 | **Video / Multimodal** | Gemini 3.8 Flash for video and audio; GPT-6 Sol or Claude Opus 5.5 for image-heavy work | Gemini takes text, image, video, audio and PDF input natively; GPT-6 Sol and current Claude models take text and image input, with no audio or video |
 | **Private Agent** | GLM-5.3-Flash, MiMo-V2.6, Hy4 preview (open weights) | Strongest permissively licensed agentic models |
 
