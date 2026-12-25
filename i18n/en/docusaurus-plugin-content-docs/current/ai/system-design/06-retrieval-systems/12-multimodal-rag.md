@@ -174,7 +174,7 @@ At the frontier, chart reading, table extraction and diagram understanding are c
 | **Structured output** | Native (`output_config.format`) | Native | Native |
 | **Watch-outs** | Thinking is always on (Opus 5.5) or on by default (Sonnet 5.5); parse the text block, not `content[0]` | OpenAI fixed an image-encoding bug that degraded image understanding in GPT-6 Sol and Luna on September 25, 2026, under the same model IDs: rerun image evals run before the fix | Intro price ends December 31; budget on the 2027 list price |
 
-Specialist document parsers (Cohere Parse, MinerU, jina-ocr-v1, Nemotron Parse 2.0) now return Markdown with tables, bounding boxes and reading order at a fraction of frontier-VLM cost per page. For the extraction pass at volume, compare them first; see [OCR and Layout Analysis](https://github.com/ombharatiya/ai-system-design-guide/blob/main/10-document-processing/01-ocr-and-layout.md).
+Specialist document parsers (Cohere Parse, MinerU, jina-ocr-v1, Nemotron Parse 2.0) now return Markdown with tables, bounding boxes and reading order at a fraction of frontier-VLM cost per page. For the extraction pass at volume, compare them first; see [OCR and Layout Analysis](../10-document-processing/01-ocr-and-layout.md).
 
 ### VLM-Augmented Ingestion Pipeline
 
@@ -291,7 +291,7 @@ def extract_tables_from_page(page_image: bytes) -> list[dict]:
 - **Tabula / Camelot**: Rule-based PDF table extraction. Fast but brittle on complex layouts.
 - **Table Transformer (DETR-based)**: Detects table boundaries and cell structure from images.
 - **Unstructured.io**: Combines heuristics with ML models for layout-aware parsing.
-- **Document-parsing VLMs** (Cohere Parse, MinerU 4.0, Docling with pluggable VLM backends): emit tables inline as HTML or Markdown together with bounding boxes and reading order, which keeps table-to-page citations intact. See [OCR and Layout Analysis](https://github.com/ombharatiya/ai-system-design-guide/blob/main/10-document-processing/01-ocr-and-layout.md).
+- **Document-parsing VLMs** (Cohere Parse, MinerU 4.0, Docling with pluggable VLM backends): emit tables inline as HTML or Markdown together with bounding boxes and reading order, which keeps table-to-page citations intact. See [OCR and Layout Analysis](../10-document-processing/01-ocr-and-layout.md).
 
 ### Strategy 3: Table-Aware Chunking
 

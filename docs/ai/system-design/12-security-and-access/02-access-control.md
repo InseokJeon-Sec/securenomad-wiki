@@ -560,4 +560,4 @@ class ComplianceReporter:
 
 ---
 
-*이전: [LLM 보안](01-llm-security.md)*
+*이전: [LLM 보안](01-llm-security.md) · 다음: [AI 스택 패치와 안전한 기본값](03-patching-and-secure-defaults.md)*

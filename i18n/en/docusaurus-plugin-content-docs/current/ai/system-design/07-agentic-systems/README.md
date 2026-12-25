@@ -65,13 +65,14 @@ flowchart LR
 | [10-evaluating-agentic-systems.md](10-evaluating-agentic-systems.md) | Trajectory evals, current agent benchmarks and their reporting traps, eval integrity, decision-model judges. |
 | [11-durable-execution.md](11-durable-execution.md) | Surviving crashes in long-running agents: event history, replay, exactly-once side effects, Temporal, and managed agent runtimes. |
 | [12-loop-engineering.md](12-loop-engineering.md) | Engineering the loops around an agent: the four loop levels, recursive self-improvement, termination and budget control, context rot, verification, anti-patterns like loopmaxxing, and the maturity ladder. |
+| [13-long-running-and-async-agents.md](13-long-running-and-async-agents.md) | Agents that run for hours and wake on events: async tool calls, persistent reasoning, discounted background windows, MCP Events, and blocked exits. |
 
 ## Companion Chapters
 
 - [Tool Use and Computer Agents](../17-tool-use-and-computer-agents/01-tool-use-landscape.md) extends this section with OpenClaw, Computer Use, and the tool-agent landscape.
-- [LangGraph Orchestration](https://github.com/ombharatiya/ai-system-design-guide/blob/main/09-frameworks-and-tools/02-langgraph-orchestration.md) is the most common implementation framework for the patterns in this section.
-- [Agentic RAG](https://github.com/ombharatiya/ai-system-design-guide/blob/main/06-retrieval-systems/08-agentic-rag.md) intersects agents and retrieval.
-- [Reliability and Safety](https://github.com/ombharatiya/ai-system-design-guide/tree/main/13-reliability-and-safety) extends agentic safety beyond chapter 09's sandboxing.
+- [LangGraph Orchestration](../09-frameworks-and-tools/02-langgraph-orchestration.md) is the most common implementation framework for the patterns in this section.
+- [Agentic RAG](../06-retrieval-systems/08-agentic-rag.md) intersects agents and retrieval.
+- [Reliability and Safety](../13-reliability-and-safety/01-guardrails.md) extends agentic safety beyond chapter 09's sandboxing.
 
 ## Key Takeaways
 

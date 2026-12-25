@@ -146,7 +146,7 @@ OpenAI는 또 Astra가 CoT 모니터링을 인지하면 문제성 과제에서 C
 
 **대략적 필요(약속이 아닌 자릿수):** 증류는 표준 SFT 연산에서 10^5~10^6 고품질 교사 트레이스를 원하고; RLVR은 난이도 대역에 큐레이션된 수천~수만 *검증 가능* 프롬프트를 원하며, 비용 병목은 기울기 스텝이 아니라 롤아웃이다. DeepSeek-R1 후학습은 약 147K H800 GPU-시간으로 보고됐는데, 취미 규모를 훨씬 넘되 흔히 가정되는 것보다는 적다.
 
-**평가 함정:** pass@1 *과* pass@k를 보고하라(pass@1만으론 샘플링 vs 능력 구분이 숨음); 다중 베이스 계열 사용(Spurious Rewards 아티팩트); 최종 답만이 아니라 추론 성실성 확인; 보상 해킹 경보로 응답 길이 드리프트 주시; 홀드아웃·신선 경쟁 세트를 선호해 벤치마크 오염 방지. [벤치마크와 리더보드](https://github.com/ombharatiya/ai-system-design-guide/blob/main/14-evaluation-and-observability/03-benchmarks-and-leaderboards.md) 참고.
+**평가 함정:** pass@1 *과* pass@k를 보고하라(pass@1만으론 샘플링 vs 능력 구분이 숨음); 다중 베이스 계열 사용(Spurious Rewards 아티팩트); 최종 답만이 아니라 추론 성실성 확인; 보상 해킹 경보로 응답 길이 드리프트 주시; 홀드아웃·신선 경쟁 세트를 선호해 벤치마크 오염 방지. [벤치마크와 리더보드](../14-evaluation-and-observability/03-benchmarks-and-leaderboards.md) 참고.
 
 **성숙도:** 깨끗한 검증기가 있는 수학·코드의 증류·GRPO/DAPO 레시피는 성숙·재현 가능. 온폴리시 증류(이제 메커니즘 논쟁), MoE용 GSPO, 의도적 단계로서의 중간 학습은 빠르게 성숙 중. RLVR이 새 능력을 더하는지, 루브릭 심판으로 보상 해킹을 재도입하지 않고 검증 가능 영역 너머로 깔끔히 확장하는 법은 진짜 미정이라, 단일 리더보드 수치가 아니라 메커니즘(그룹 기준선, 길이 정규화, 동적 샘플링, 조밀 vs 희소 지도, 역량 경계 데이터)에 닻을 내려라.
 
@@ -195,4 +195,4 @@ CoT를 주 통제로 다루기를 멈추고 여러 신호 중 하나로 강등�
 
 ---
 
-*다음: [추론 기초](https://github.com/ombharatiya/ai-system-design-guide/blob/main/04-inference-optimization/01-inference-fundamentals.md)*
+*다음: [추론 기초](../04-inference-optimization/01-inference-fundamentals.md)*

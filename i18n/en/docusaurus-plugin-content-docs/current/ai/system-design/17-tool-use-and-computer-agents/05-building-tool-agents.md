@@ -5,7 +5,7 @@ description: "Korean-site mirror of the original English chapter from Om Bharati
 ---
 
 :::info[Source / License]
-Original (English) from [ai-system-design-guide](https://github.com/ombharatiya/ai-system-design-guide/blob/main/17-tool-use-and-computer-agents/05-building-tool-agents.md) by Om Bharatiya — MIT License, © 2026 Om Bharatiya. Reproduced with attribution; see [About · Source · License](https://github.com/ombharatiya/ai-system-design-guide/blob/main/index.md). Snapshot: upstream `f0d75cc` (2026-12-23). Links to not-yet-mirrored chapters point to the original repository.
+Original (English) from [ai-system-design-guide](https://github.com/ombharatiya/ai-system-design-guide/blob/main/17-tool-use-and-computer-agents/05-building-tool-agents.md) by Om Bharatiya — MIT License, © 2026 Om Bharatiya. Reproduced with attribution; see [About · Source · License](../index.md). Snapshot: upstream `f0d75cc` (2026-12-23). Links to not-yet-mirrored chapters point to the original repository.
 :::
 
 This chapter covers the practical engineering of tool-use agents: designing tool schemas that LLMs can call reliably, building MCP servers to host those tools, composing tools into workflows, and testing the entire system. These are the patterns that separate a demo from a production deployment.
@@ -186,7 +186,7 @@ December showed that the libraries and reference servers around the SDKs need th
 - **Git metadata is executable input.** `mcp-server-git` before 2026.12.5 had five critical bugs in which a repository's own config, filters, or submodules ran commands, and `--repository` is not a sandbox. Upgrade `@modelcontextprotocol/server-filesystem` to 2.4.2 at the same time.
 - **Host and Origin checks are not authentication.** They stop browsers (DNS rebinding), not `curl`: CircleCI's MCP server accepted a spoofed `Host: localhost` in shared-token mode until 0.19.2.
 
-Version floors for the whole stack, and the fixes that stay off until you set a flag, are in [Patching the AI Stack and Secure Defaults](https://github.com/ombharatiya/ai-system-design-guide/blob/main/12-security-and-access/03-patching-and-secure-defaults.md).
+Version floors for the whole stack, and the fixes that stay off until you set a flag, are in [Patching the AI Stack and Secure Defaults](../12-security-and-access/03-patching-and-secure-defaults.md).
 
 Recent releases also tightened server defaults that a production deployment should keep rather than override: TypeScript 2.1.0 and later and current Python releases cap request bodies at 4 MiB, and Python 1.30.0 and 2.2.0 close legacy stateful sessions after 30 idle minutes, with at most 10,000 per server.
 
@@ -340,7 +340,7 @@ A build, a report, or a human approval can take minutes. The old workaround was 
 {"type": "tool_result", "tool_use_id": "toolu_123", "status": "running"}
 ```
 
-Declare the `wait_20261101` tool, and Claude keeps working, calls other tools, and answers the user in the meantime. The API sets no timeout and does not report open calls, so your application owns three things: a durable table of running calls keyed by `tool_use_id`, idempotent handling of late or duplicate results, and a fresh approval check when a consequential result lands. Treat late output as untrusted: text in another tool's result can look like a finished call, and Anthropic says the API cannot always stop the model from believing it. Design details and the other vendors' mechanisms are in [Long-Running and Async Agents](https://github.com/ombharatiya/ai-system-design-guide/blob/main/07-agentic-systems/13-long-running-and-async-agents.md).
+Declare the `wait_20261101` tool, and Claude keeps working, calls other tools, and answers the user in the meantime. The API sets no timeout and does not report open calls, so your application owns three things: a durable table of running calls keyed by `tool_use_id`, idempotent handling of late or duplicate results, and a fresh approval check when a consequential result lands. Treat late output as untrusted: text in another tool's result can look like a finished call, and Anthropic says the API cannot always stop the model from believing it. Design details and the other vendors' mechanisms are in [Long-Running and Async Agents](../07-agentic-systems/13-long-running-and-async-agents.md).
 
 ### When to Use Each
 

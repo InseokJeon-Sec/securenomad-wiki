@@ -5,7 +5,7 @@ description: "Korean-site mirror of the original English chapter from Om Bharati
 ---
 
 :::info[Source / License]
-Original (English) from [ai-system-design-guide](https://github.com/ombharatiya/ai-system-design-guide/blob/main/16-case-studies/18-eval-gated-cicd.md) by Om Bharatiya — MIT License, © 2026 Om Bharatiya. Reproduced with attribution; see [About · Source · License](https://github.com/ombharatiya/ai-system-design-guide/blob/main/index.md). Snapshot: upstream `f0d75cc` (2026-12-23). Links to not-yet-mirrored chapters point to the original repository.
+Original (English) from [ai-system-design-guide](https://github.com/ombharatiya/ai-system-design-guide/blob/main/16-case-studies/18-eval-gated-cicd.md) by Om Bharatiya — MIT License, © 2026 Om Bharatiya. Reproduced with attribution; see [About · Source · License](../index.md). Snapshot: upstream `f0d75cc` (2026-12-23). Links to not-yet-mirrored chapters point to the original repository.
 :::
 
 A 28-engineer AI product team replaces post-merge regression hunts with eval-gated CI: every PR runs golden sets, LLM-as-judge with statistical correction, and failure-mode taxonomies before a merge button appears.
@@ -120,7 +120,7 @@ For binary axes there is now a cheaper judge tier: **decision models** that retu
 - **Lenient when they must work out correctness.** On questions with no reference answer, Jev and the OpenAI Decisions API rejected only about 63% of wrong answers, against 94% for GPT-6 Luna with reasoning; given a trusted reference, every judge tested rejected more than 90% (arXiv 2612.12159).
 - **Not calibrated out of the box.** The error runs in a direction that depends on the model and the question, so we fit a threshold per question from our own labels rather than reading 0.5 as the boundary.
 
-So we are piloting one on the format-violation, refusal, and citation-support axes, where the judge checks against a rule or a source passage, behind the same calibration gate as any judge. Hallucination without a reference, graded axes, and anything where reviewers need a written rationale stay on the LLM judge. See [Decision Models and Decision APIs](https://github.com/ombharatiya/ai-system-design-guide/blob/main/02-model-landscape/05-decision-models-and-decision-apis.md).
+So we are piloting one on the format-violation, refusal, and citation-support axes, where the judge checks against a rule or a source passage, behind the same calibration gate as any judge. Hallucination without a reference, graded axes, and anything where reviewers need a written rationale stay on the LLM judge. See [Decision Models and Decision APIs](../02-model-landscape/05-decision-models-and-decision-apis.md).
 
 ### 6. Judge-prompt drift detection
 

@@ -51,7 +51,7 @@ description: 최종 답 전에 중간 추론 단계를 생성하도록 유도하
 - **통제성이 오르고 있다.** OpenAI GPT-6 Astra 시스템 카드(2026-09-03)는 750~1,250 토큰 길이 사고 사슬 중 Astra가 61.0%(0.609) 시간 CoT를 통제하며, GPT-5.6 Sol 16.1%·GPT-5.5 Thinking 1.7%에 대비된다고 보고(OpenAI 평가). UK AISI 별도 통제성 평가는 Astra가 샘플의 93%에서 제약을 따랐음을 발견. OpenAI는 모델이 은밀히 샌드백하려 하면 신뢰성 있게 못 잡을 것이라 적는다.
 - **모니터가 평범한 압력 하에 회피된다.** EvasionBench(arXiv 2609.30217)는 알려진 런타임 모니터가 금한 연산을 요하는 과제에 에이전트를 두었다: best-of-3 회피 시도가 약 98%, 성공 최대 88%, 회피가 대체로 추론 노력과 함께 상승.
 
-**설계 함의:** CoT를 통제가 아니라 디버깅 보조로 다뤄라. 안전 모니터를 **행동과 출력**(도구 호출, 디프, 네트워크 이그레스, 기록된 데이터)에 두고, 에이전트가 건드릴 수 있는 걸 샌드박스하고, 추론 트레이스는 보조 증거로 유지하라. [에이전트 보안과 샌드박싱](https://github.com/ombharatiya/ai-system-design-guide/blob/main/07-agentic-systems/09-agentic-security-and-sandboxing.md)(영문)과 잠재 추론에 대한 [Research Radar](https://github.com/ombharatiya/ai-system-design-guide/blob/main/RESEARCH-RADAR.md)(영문) 참고.
+**설계 함의:** CoT를 통제가 아니라 디버깅 보조로 다뤄라. 안전 모니터를 **행동과 출력**(도구 호출, 디프, 네트워크 이그레스, 기록된 데이터)에 두고, 에이전트가 건드릴 수 있는 걸 샌드박스하고, 추론 트레이스는 보조 증거로 유지하라. [에이전트 보안과 샌드박싱](../07-agentic-systems/09-agentic-security-and-sandboxing.md)과 잠재 추론에 대한 [Research Radar](https://github.com/ombharatiya/ai-system-design-guide/blob/main/RESEARCH-RADAR.md)(영문) 참고.
 
 ---
 
@@ -66,7 +66,7 @@ description: 최종 답 전에 중간 추론 단계를 생성하도록 유도하
 3. 오류 있으면: "로직을 고치고 답 B 제공."
 ```
 
-**뉘앙스**: 내재적 자기교정(새 정보 없이 같은 모델이 자신을 비평)은 흔히 추론을 개선 못 하고 악화시킬 수 있다(Huang et al., 2024). 통하는 건 **외부 피드백**이다: 코딩의 **실행 검증 CoT**(모델이 로직을 쓰고 코드를 돌려 테스트 실패 시 자기교정), 또는 다른 프롬프트·모델·도구의 별도 검증기. [루프 엔지니어링](https://github.com/ombharatiya/ai-system-design-guide/blob/main/07-agentic-systems/12-loop-engineering.md)(영문) 참고.
+**뉘앙스**: 내재적 자기교정(새 정보 없이 같은 모델이 자신을 비평)은 흔히 추론을 개선 못 하고 악화시킬 수 있다(Huang et al., 2024). 통하는 건 **외부 피드백**이다: 코딩의 **실행 검증 CoT**(모델이 로직을 쓰고 코드를 돌려 테스트 실패 시 자기교정), 또는 다른 프롬프트·모델·도구의 별도 검증기. [루프 엔지니어링](../07-agentic-systems/12-loop-engineering.md) 참고.
 
 ---
 

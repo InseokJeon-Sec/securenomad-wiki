@@ -5,7 +5,7 @@ description: "Korean-site mirror of the original English chapter from Om Bharati
 ---
 
 :::info[Source / License]
-Original (English) from [ai-system-design-guide](https://github.com/ombharatiya/ai-system-design-guide/blob/main/16-case-studies/13-voice-ai-healthcare.md) by Om Bharatiya — MIT License, © 2026 Om Bharatiya. Reproduced with attribution; see [About · Source · License](https://github.com/ombharatiya/ai-system-design-guide/blob/main/index.md). Snapshot: upstream `f0d75cc` (2026-12-23). Links to not-yet-mirrored chapters point to the original repository.
+Original (English) from [ai-system-design-guide](https://github.com/ombharatiya/ai-system-design-guide/blob/main/16-case-studies/13-voice-ai-healthcare.md) by Om Bharatiya — MIT License, © 2026 Om Bharatiya. Reproduced with attribution; see [About · Source · License](../index.md). Snapshot: upstream `f0d75cc` (2026-12-23). Links to not-yet-mirrored chapters point to the original repository.
 :::
 
 ## The Problem
@@ -75,7 +75,7 @@ flowchart TB
 | Medical-tuned cloud STT | ElevenLabs `scribe_v3_live_medical` (realtime, November 23, 2026, inside ElevenAgents and tied to its `turn_v3` turn model) or Scribe v2 Medical (batch); Deepgram `nova-3-medical` (clinical), with `nova-3-pharma` (September 17, 2026) for medication-name-heavy workflows; AssemblyAI Medical Mode (`"domain": "medical-v1"`, +$0.15/hr on Universal-3.6 Pro Realtime, about 20% fewer missed clinical entities, vendor-reported; confirm availability on the 3.7 models) | Same BAA requirement | Per minute | Better clinical vocabulary; validate on your own ward recordings |
 | On-prem streaming model | NVIDIA `nemotron-3.5-asr-streaming-0.6b` (OpenMDW license, commercial use allowed; chunk size selectable from 80 to 1,120 ms) | No audio leaves the network | GPU fleet plus operations; cheap only at high utilization | You own updates, scaling, failover, and the accuracy eval. For a second pass over the finished recording, Cohere Transcribe 2 (Apache 2.0, December 7, 2026) is an open whole-file option |
 
-**Our choice:** medical cloud STT under a BAA with zero retention by default, and the on-prem streaming model for sites whose security policy forbids audio egress or whose ward connectivity is unreliable. Both sit behind one interface, so a site can switch without touching the rest of the pipeline. The on-prem model's chunk size is the latency dial: smaller chunks cut delay and cost accuracy. Patient audio stays sensitive for decades, so put post-quantum TLS support on the vendor checklist next to the BAA; see [Patching the AI Stack and Secure Defaults](https://github.com/ombharatiya/ai-system-design-guide/blob/main/12-security-and-access/03-patching-and-secure-defaults.md).
+**Our choice:** medical cloud STT under a BAA with zero retention by default, and the on-prem streaming model for sites whose security policy forbids audio egress or whose ward connectivity is unreliable. Both sit behind one interface, so a site can switch without touching the rest of the pipeline. The on-prem model's chunk size is the latency dial: smaller chunks cut delay and cost accuracy. Patient audio stays sensitive for decades, so put post-quantum TLS support on the vendor checklist next to the BAA; see [Patching the AI Stack and Secure Defaults](../12-security-and-access/03-patching-and-secure-defaults.md).
 
 **Why not Whisper Large v3 on local GPUs**, the default for this design a couple of years ago:
 

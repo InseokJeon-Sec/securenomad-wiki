@@ -5,7 +5,7 @@ description: "Korean-site mirror of the original English chapter from Om Bharati
 ---
 
 :::info[Source / License]
-Original (English) from [ai-system-design-guide](https://github.com/ombharatiya/ai-system-design-guide/blob/main/16-case-studies/17-multi-tenant-fine-tuning-platform.md) by Om Bharatiya — MIT License, © 2026 Om Bharatiya. Reproduced with attribution; see [About · Source · License](https://github.com/ombharatiya/ai-system-design-guide/blob/main/index.md). Snapshot: upstream `f0d75cc` (2026-12-23). Links to not-yet-mirrored chapters point to the original repository.
+Original (English) from [ai-system-design-guide](https://github.com/ombharatiya/ai-system-design-guide/blob/main/16-case-studies/17-multi-tenant-fine-tuning-platform.md) by Om Bharatiya — MIT License, © 2026 Om Bharatiya. Reproduced with attribution; see [About · Source · License](../index.md). Snapshot: upstream `f0d75cc` (2026-12-23). Links to not-yet-mirrored chapters point to the original repository.
 :::
 
 A vertical-AI vendor serves 280 customers from a single base model plus per-tenant LoRA adapters, with isolated training, eval-as-PRD per tenant, and noisy-neighbor mitigation that keeps p99 latency under 1.2 seconds.
@@ -120,7 +120,7 @@ Engine bugs can break isolation below the cache too, which is why the vLLM pin m
 | GHSA-qrj2-j723-m6w8 | Point vLLM at another directory on the host through a crafted repository's `speculators_config`, then read that tokenizer or query a private checkpoint | 0.33.0 |
 | CVE-2026-90553 | Run code from a malicious model repository even with `trust_remote_code` off | 0.28.0 |
 
-Three rules follow. Treat every artifact as untrusted input on a server that loads new ones all day. Mount each tenant's model directories into its own filesystem view rather than trusting path validation. And allowlist routes at the gateway: vLLM turns on a `/v1/decisions` endpoint by default, which ours blocks until we need it. The pin does not settle everything, because 0.35.0 still installs `orjson`, which has no fixed release; see [Patching the AI Stack and Secure Defaults](https://github.com/ombharatiya/ai-system-design-guide/blob/main/12-security-and-access/03-patching-and-secure-defaults.md).
+Three rules follow. Treat every artifact as untrusted input on a server that loads new ones all day. Mount each tenant's model directories into its own filesystem view rather than trusting path validation. And allowlist routes at the gateway: vLLM turns on a `/v1/decisions` endpoint by default, which ours blocks until we need it. The pin does not settle everything, because 0.35.0 still installs `orjson`, which has no fixed release; see [Patching the AI Stack and Secure Defaults](../12-security-and-access/03-patching-and-secure-defaults.md).
 
 ### 6. Model lifecycle and base-model refresh
 

@@ -190,7 +190,7 @@ TypeError: Can't instantiate abstract class OpenAI with abstract method _prepare
 1. **브랜치서 업그레이드, lockfile 먼저**, 한 번에 많이가 아니라 한 메이저 단계씩(0.10→0.11→0.12).
 2. **공식 codemod 실행**(있는 곳, `llamaindex-cli upgrade`), 그다음 폐기 경고·import 오류가 작업 목록 몰게.
 3. **브릿지 패키지에 기댐**(`langchain-classic`·`llama-index-legacy`), 빅뱅 대신 점진 마이그레이션하며 앱 작동 유지. 프레임워크 파트너 패키지를 제공자 SDK·지원할 모델 ID와 함께 업그레이드, 한 번에 하나가 아니라.
-4. **평가 하네스로 동작 확인**, import 해결뿐 아니라. 컴파일되나 검색 품질·에이전트 성공률 조용히 바꾸는 마이그레이션이 프로덕션 전 잡고 싶은 회귀. [LLM 평가](https://github.com/ombharatiya/ai-system-design-guide/blob/main/14-evaluation-and-observability/01-llm-evaluation.md)(영문) 참고.
+4. **평가 하네스로 동작 확인**, import 해결뿐 아니라. 컴파일되나 검색 품질·에이전트 성공률 조용히 바꾸는 마이그레이션이 프로덕션 전 잡고 싶은 회귀. [LLM 평가](../14-evaluation-and-observability/01-llm-evaluation.md) 참고.
 
 ---
 
@@ -249,4 +249,4 @@ TypeError: Can't instantiate abstract class OpenAI with abstract method _prepare
 
 ---
 
-*다음: [문서 처리](https://github.com/ombharatiya/ai-system-design-guide/blob/main/10-document-processing/01-ocr-and-layout.md)(영문)*
+*다음: [문서 처리](../10-document-processing/01-ocr-and-layout.md)*

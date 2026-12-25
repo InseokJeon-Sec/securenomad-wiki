@@ -82,7 +82,7 @@ How much the operating point matters: SemiAnalysis's InferenceX AgentX scenario 
 
 **FP4 (NVFP4 on NVIDIA Blackwell and Rubin, MXFP4 on AMD and Blackwell)** is the 2026 headline serving precision: FP4 weights with an FP8 KV cache. NVIDIA rates Vera Rubin NVL72 at 3,600 PFLOPS NVFP4 per rack, and MLPerf Inference v6.1 saw submissions move from FP8 to FP4.
 
-**Principal-level Nuance**: Precision is now a kernel-and-hardware decision, not a bit-width decision. NVIDIA's own Dynamo recipe for Nemotron 3.5 Lightning measured BF16 80% faster than NVFP4 with Marlin kernels and 12% faster with CuTeDSL kernels. Serving frameworks use per-block and per-tensor dynamic scaling to keep outliers from degrading the model, but whether FP4 is faster depends on the engine version and kernel backend you actually run. See the [Quantization Deep Dive](https://github.com/ombharatiya/ai-system-design-guide/blob/main/03-training-and-adaptation/07-quantization-deep-dive.md).
+**Principal-level Nuance**: Precision is now a kernel-and-hardware decision, not a bit-width decision. NVIDIA's own Dynamo recipe for Nemotron 3.5 Lightning measured BF16 80% faster than NVFP4 with Marlin kernels and 12% faster with CuTeDSL kernels. Serving frameworks use per-block and per-tensor dynamic scaling to keep outliers from degrading the model, but whether FP4 is faster depends on the engine version and kernel backend you actually run. See the [Quantization Deep Dive](../03-training-and-adaptation/07-quantization-deep-dive.md).
 
 ---
 

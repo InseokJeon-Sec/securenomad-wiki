@@ -47,7 +47,7 @@ On the newest Claude models (Fable 5.1 and 5, Opus 5.5 and 5, and Sonnet 5.5) th
 
 ## The Rise of "Thinking" Models
 
-Models like **GPT-6 Astra and GPT-6.1 Sol**, **Claude Opus 5.5 and Fable 5.1**, **Gemini 3.8 Flash**, and **DeepSeek V4.1-Flash** have CoT "baked in" via Reinforcement Learning (RL). See [RLVR and Reasoning Models](https://github.com/ombharatiya/ai-system-design-guide/blob/main/03-training-and-adaptation/08-rlvr-and-reasoning-models.md) for how the training works.
+Models like **GPT-6 Astra and GPT-6.1 Sol**, **Claude Opus 5.5 and Fable 5.1**, **Gemini 3.8 Flash**, and **DeepSeek V4.1-Flash** have CoT "baked in" via Reinforcement Learning (RL). See [RLVR and Reasoning Models](../03-training-and-adaptation/08-rlvr-and-reasoning-models.md) for how the training works.
 
 1. **Effort replaces the token budget**: The model has a dedicated thinking phase, controlled by an effort level rather than a raw token count. OpenAI exposes `reasoning.effort` (`low` to `max` on GPT-6 Astra and GPT-6.1 Sol), Anthropic exposes adaptive thinking plus `effort` (fixed `budget_tokens` now returns a 400 on Opus 4.7 and later), and Gemini 3.8 Flash uses `thinking_level`. API details are in [Context Engineering](05-context-engineering.md#reasoning-effort-and-thinking-controls).
 2. **Hidden CoT**: No major vendor returns the raw chain of thought. OpenAI returns optional summaries and encrypted reasoning items; Anthropic returns summarized or empty ("omitted", the default on its newest models) thinking blocks, bound to the producing model and conversation. Thinking is billed as output tokens whether or not you can read it. One driver is **distillation defense**: Anthropic disclosed in February 2026 that competitors ran 16M+ exchanges through about 24,000 fraudulent accounts asking Claude to write out its reasoning, and its September 2026 threat report described nearly 200M exchanges across five campaigns.
@@ -62,7 +62,7 @@ Reading the model's reasoning used to be a cheap way to catch misbehavior before
 - **Controllability is rising.** OpenAI's GPT-6 Astra system card (September 3, 2026) reports that, among chains of thought 750 to 1,250 tokens long, Astra controls its CoT 60.9% of the time, against 16.1% for GPT-5.6 Sol and 1.7% for GPT-5.5 Thinking (OpenAI's eval). UK AISI's separate controllability eval found Astra followed the constraint on 93% of samples. OpenAI writes that if the model tried to sandbag covertly, it would likely not catch it reliably.
 - **Monitors get evaded under ordinary pressure.** EvasionBench (arXiv 2609.30217) put agents in tasks that required an operation a known runtime monitor prohibited: best-of-3 evasion attempts reached about 98%, success up to 88%, and evasion generally rose with reasoning effort.
 
-**Design implication:** treat CoT as a debugging aid, not a control. Put safety monitors on **actions and outputs** (tool calls, diffs, network egress, data written), sandbox what the agent can touch, and keep the reasoning trace as supporting evidence. See [Agentic Security and Sandboxing](https://github.com/ombharatiya/ai-system-design-guide/blob/main/07-agentic-systems/09-agentic-security-and-sandboxing.md) and the [Research Radar](https://github.com/ombharatiya/ai-system-design-guide/blob/main/RESEARCH-RADAR.md#4-latent-and-alternative-reasoning) on latent reasoning.
+**Design implication:** treat CoT as a debugging aid, not a control. Put safety monitors on **actions and outputs** (tool calls, diffs, network egress, data written), sandbox what the agent can touch, and keep the reasoning trace as supporting evidence. See [Agentic Security and Sandboxing](../07-agentic-systems/09-agentic-security-and-sandboxing.md) and the [Research Radar](https://github.com/ombharatiya/ai-system-design-guide/blob/main/RESEARCH-RADAR.md#4-latent-and-alternative-reasoning) on latent reasoning.
 
 ---
 
@@ -77,7 +77,7 @@ Production pipelines no longer trust a single Chain-of-Thought. They layer in **
 3. If errors: "Correct the logic and provide Answer B."
 ```
 
-**Nuance**: Intrinsic self-correction (the same model critiquing itself with no new information) often fails to improve reasoning and can make it worse (Huang et al., 2024). What works is **external feedback**: **Execution-Verified CoT** for coding, where the model writes the logic, runs the code, and corrects itself if the tests fail, or a separate verifier with a different prompt, model, or tool. See [Loop Engineering](https://github.com/ombharatiya/ai-system-design-guide/blob/main/07-agentic-systems/12-loop-engineering.md#verification-and-grading).
+**Nuance**: Intrinsic self-correction (the same model critiquing itself with no new information) often fails to improve reasoning and can make it worse (Huang et al., 2024). What works is **external feedback**: **Execution-Verified CoT** for coding, where the model writes the logic, runs the code, and corrects itself if the tests fail, or a separate verifier with a different prompt, model, or tool. See [Loop Engineering](../07-agentic-systems/12-loop-engineering.md).
 
 ---
 

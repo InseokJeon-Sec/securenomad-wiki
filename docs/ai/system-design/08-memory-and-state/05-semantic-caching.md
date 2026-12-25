@@ -109,7 +109,7 @@ description: 정확 문자열 매칭에서 의미 매칭으로 진화한 캐싱 
 - Redis. "RedisVL: Python Client for Redis Vector Library" (2025)
 - Bang, F. "GPTCache: An Open-Source Semantic Cache for LLM Applications Enabling Faster Answers and Cost Savings" (NLP-OSS 2023)
 - [OpenAI. Prompt caching guide](https://developers.openai.com/api/docs/guides/prompt-caching)
-- 제공자 캐시 가격은 [FinOps와 토큰 경제](https://github.com/ombharatiya/ai-system-design-guide/blob/main/11-infrastructure-and-mlops/04-finops-and-token-economics.md)(영문) 참고.
+- 제공자 캐시 가격은 [FinOps와 토큰 경제](../11-infrastructure-and-mlops/04-finops-and-token-economics.md) 참고.
 
 ---
 

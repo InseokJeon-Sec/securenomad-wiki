@@ -80,7 +80,7 @@ GQA는 전통적 트랜스포머에서 성능 손실 없이 KV 캐시를 줄이�
 
 ## KV 압축과 컴팩트 아키텍처
 
-dtype(FP8·4비트 KV, [양자화 심층 분석](https://github.com/ombharatiya/ai-system-design-guide/blob/main/03-training-and-adaptation/07-quantization-deep-dive.md)) 너머로, KV를 줄이는 두 계열이 있다.
+dtype(FP8·4비트 KV, [양자화 심층 분석](../03-training-and-adaptation/07-quantization-deep-dive.md)) 너머로, KV를 줄이는 두 계열이 있다.
 
 **1. 아키텍처적(모델에 학습, 그 모델 기준 무손실).** 2026 오픈 플래그십은 모두 비표준 어텐션·KV 방식을 낸다:
 

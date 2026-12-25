@@ -21,7 +21,7 @@ description: LLM 구축에서 가장 연산 비용이 큰 단계인 사전학습
 Loss = -sum(log P(token_i | token_1, ..., token_{i-1}))
 ```
 
-모델은 문맥이 주어지면 다음 토큰을 예측한다. 이 단순한 목표가 규모에 이르면 창발적 추론 능력으로 이어진다. 많은 최신 모델은 보조 **멀티토큰 예측(MTP)** 목표를 더하는데(DeepSeek-V3가 대중화), 학습 신호를 개선할 뿐 아니라 서빙 엔진이 [추측 디코딩](https://github.com/ombharatiya/ai-system-design-guide/blob/main/04-inference-optimization/03-speculative-decoding.md)에 재사용하는 드래프트 헤드를 남긴다.
+모델은 문맥이 주어지면 다음 토큰을 예측한다. 이 단순한 목표가 규모에 이르면 창발적 추론 능력으로 이어진다. 많은 최신 모델은 보조 **멀티토큰 예측(MTP)** 목표를 더하는데(DeepSeek-V3가 대중화), 학습 신호를 개선할 뿐 아니라 서빙 엔진이 [추측 디코딩](../04-inference-optimization/03-speculative-decoding.md)에 재사용하는 드래프트 헤드를 남긴다.
 
 ---
 

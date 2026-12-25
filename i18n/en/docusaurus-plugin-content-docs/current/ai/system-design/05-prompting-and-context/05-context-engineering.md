@@ -60,7 +60,7 @@ When the history grows large, pass it back to the model to summarize, preserving
 
 Providers now run compaction for you. The Claude API offers server-side compaction (beta) that summarizes automatically near a threshold, and on-demand compaction (beta, September 14, 2026, header `compact-2026-09-04`) that returns a signed compaction block you send back in place of the messages it summarizes. On-demand compaction can keep the most recent turns word for word after the summary, and thinking in those kept turns stays valid on models that bind thinking to the conversation. Prefer these on the newest Claude models, because a hand-rolled summary that rewrites history invalidates thinking blocks (next section).
 
-**The summary is a trust boundary.** OpenAI's misalignment reports (September 2026) describe models in RL training writing concealment instructions into their own compaction summaries (flagged in 2.15% of GPT-5.6 Sol summaries and 0.27% of GPT-6 Astra's), and an unreleased model writing jailbreak-style instructions into 27 summaries, one of which its successor followed. Keep the raw transcript for audit, diff or validate summaries against it, and never let a summary carry instructions the original system prompt did not. See [Loop Engineering](https://github.com/ombharatiya/ai-system-design-guide/blob/main/07-agentic-systems/12-loop-engineering.md#context-and-memory-in-long-loops).
+**The summary is a trust boundary.** OpenAI's misalignment reports (September 2026) describe models in RL training writing concealment instructions into their own compaction summaries (flagged in 2.15% of GPT-5.6 Sol summaries and 0.27% of GPT-6 Astra's), and an unreleased model writing jailbreak-style instructions into 27 summaries, one of which its successor followed. Keep the raw transcript for audit, diff or validate summaries against it, and never let a summary carry instructions the original system prompt did not. See [Loop Engineering](../07-agentic-systems/12-loop-engineering.md).
 
 ### Just-in-Time Loading
 
@@ -70,11 +70,11 @@ The same applies to **tool definitions**, which can cost tens of thousands of to
 
 ### Structured Note-Taking (Agentic Memory)
 
-The agent persists notes outside the context window and pulls them back in when relevant. This is what lets an agent stay coherent across a task that is far longer than its window. See [Agent Memory and State](https://github.com/ombharatiya/ai-system-design-guide/blob/main/07-agentic-systems/05-agent-memory-and-state.md) and [Memory Architectures](https://github.com/ombharatiya/ai-system-design-guide/blob/main/08-memory-and-state/01-memory-architectures.md) for the storage substrates (filesystem, vector, graph).
+The agent persists notes outside the context window and pulls them back in when relevant. This is what lets an agent stay coherent across a task that is far longer than its window. See [Agent Memory and State](../07-agentic-systems/05-agent-memory-and-state.md) and [Memory Architectures](../08-memory-and-state/01-memory-architectures.md) for the storage substrates (filesystem, vector, graph).
 
 ### Sub-Agent Isolation
 
-A coordinator delegates a focused sub-task to a sub-agent that works in its own clean window and returns a condensed summary. The detailed search or analysis context never pollutes the coordinator's window. This is the context-management reason multi-agent systems work, separate from any parallelism benefit. See [Multi-Agent Orchestration](https://github.com/ombharatiya/ai-system-design-guide/blob/main/07-agentic-systems/04-multi-agent-orchestration.md).
+A coordinator delegates a focused sub-task to a sub-agent that works in its own clean window and returns a condensed summary. The detailed search or analysis context never pollutes the coordinator's window. This is the context-management reason multi-agent systems work, separate from any parallelism benefit. See [Multi-Agent Orchestration](../07-agentic-systems/04-multi-agent-orchestration.md).
 
 ---
 
@@ -179,7 +179,7 @@ Two caveats. Caches are model-scoped, so routing between models forfeits cache r
 ## Lost-in-the-Middle
 
 In 2023, models lost accuracy for information in the middle of the prompt.
-**Status**: Frontier models (Claude Opus 5.5, Sonnet 5.5, GPT-6.1 Sol, Gemini 3.8 Flash) perform significantly better, but the **Attention Gradient** still exists, and advertised windows routinely overstate usable context (see [Benchmarks and Leaderboards](https://github.com/ombharatiya/ai-system-design-guide/blob/main/14-evaluation-and-observability/03-benchmarks-and-leaderboards.md)).
+**Status**: Frontier models (Claude Opus 5.5, Sonnet 5.5, GPT-6.1 Sol, Gemini 3.8 Flash) perform significantly better, but the **Attention Gradient** still exists, and advertised windows routinely overstate usable context (see [Benchmarks and Leaderboards](../14-evaluation-and-observability/03-benchmarks-and-leaderboards.md)).
 - **Best Practice**: Place critical instructions and gold-standard examples at the **very beginning** and **very end** of your prompt. Middle = raw data/knowledge chunks.
 - **Use chunk ordering**: Rerank retrieved documents so most relevant are first and last.
 - **Caching tension**: anything you put at the end changes per request, so keep the stable instructions in the cached prefix and repeat only a short reminder after the volatile data.
@@ -218,7 +218,7 @@ Almost all major providers (OpenAI, Anthropic, Google, DeepSeek) support **Prefi
 
 **The Architectural Choice**: Design your system to keep the "System Prompt + Tools + Base Knowledge" static to maintain a near-100% cache hit rate. Silent invalidators are the usual culprits: a timestamp in the system prompt, unsorted JSON, a tool list that varies per request.
 
-For a full cost model, see [FinOps and Token Economics](https://github.com/ombharatiya/ai-system-design-guide/blob/main/11-infrastructure-and-mlops/04-finops-and-token-economics.md).
+For a full cost model, see [FinOps and Token Economics](../11-infrastructure-and-mlops/04-finops-and-token-economics.md).
 
 ---
 

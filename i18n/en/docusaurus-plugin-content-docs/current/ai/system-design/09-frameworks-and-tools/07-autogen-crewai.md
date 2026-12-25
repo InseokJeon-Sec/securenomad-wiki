@@ -168,7 +168,7 @@ AgentKit (October 2025) bundled a visual **Agent Builder**, **ChatKit** (an embe
 
 ### OpenAI Apps SDK
 
-The Apps SDK extends the **Model Context Protocol** so an MCP server can ship a UI alongside its tools. A developer defines both the logic and an interactive interface, and the app renders inside a client like ChatGPT. The MCP project standardized the same idea as the **MCP Apps** extension; its SDK reached 2.0.0 on Sep 8, 2026, moving to the v2 TypeScript SDK packages with an unchanged wire protocol, so 2.x views still render in 1.x hosts. See [Tool Use and MCP](https://github.com/ombharatiya/ai-system-design-guide/blob/main/07-agentic-systems/03-tool-use-and-mcp.md).
+The Apps SDK extends the **Model Context Protocol** so an MCP server can ship a UI alongside its tools. A developer defines both the logic and an interactive interface, and the app renders inside a client like ChatGPT. The MCP project standardized the same idea as the **MCP Apps** extension; its SDK reached 2.0.0 on Sep 8, 2026, moving to the v2 TypeScript SDK packages with an unchanged wire protocol, so 2.x views still render in 1.x hosts. See [Tool Use and MCP](../07-agentic-systems/03-tool-use-and-mcp.md).
 
 ### Google Agent Development Kit (ADK)
 

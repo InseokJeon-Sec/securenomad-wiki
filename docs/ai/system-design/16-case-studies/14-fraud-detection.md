@@ -207,4 +207,4 @@ A: 차단된 정상 고객의 비율인 "insult rate"를 추적한다. 제품 �
 
 ---
 
-*관련 챕터: [평가와 관측성](https://github.com/ombharatiya/ai-system-design-guide/tree/main/14-evaluation-and-observability)(영문), [신뢰성 패턴](../13-reliability-and-safety/03-reliability-patterns.md)*
+*관련 챕터: [평가와 관측성](../14-evaluation-and-observability/01-llm-evaluation.md), [신뢰성 패턴](../13-reliability-and-safety/03-reliability-patterns.md)*

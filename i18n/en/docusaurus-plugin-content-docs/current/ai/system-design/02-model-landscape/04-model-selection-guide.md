@@ -392,5 +392,5 @@ The cost is a small permanent eval-and-migrate budget. The alternative is discov
 
 ---
 
-*Previous: [Pricing and Costs](03-pricing-and-costs.md) | Next: [Fine-Tuning Guide](https://github.com/ombharatiya/ai-system-design-guide/blob/main/03-training-and-adaptation/02-fine-tuning-strategies.md)*
+*Previous: [Pricing and Costs](03-pricing-and-costs.md) | Next: [Decision Models and Decision APIs](05-decision-models-and-decision-apis.md)*
 

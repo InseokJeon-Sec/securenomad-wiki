@@ -90,7 +90,7 @@ CROSS-CUTTING   orchestration (Airflow/Dagster) · lineage (OpenLineage) · vers
 
 **PII 탐지·수정.** Microsoft Presidio(MIT)가 오픈 표준: NER + 정규식·체크섬·문맥어로 엔티티 탐지하는 Analyzer와 텍스트·이미지(OCR)·구조화 데이터 전반에 수정·대체·마스크·해시·암호화하는 Anonymizer, 코퍼스 규모 배포 가능. 중복제거가 중복 주도 암기를 줄이므로 프라이버시와 중복제거가 연결됨.
 
-**동의·라이선싱·출처**가 이제 위생이 아니라 규제 요건. EU AI Act 하 범용 모델 제공자는 저작권 정책을 유지하고 AI Office 필수 템플릿으로 학습 콘텐츠의 "충분히 상세한 요약"(데이터 출처·저작권 옵트아웃 존중 포함)을 발행해야(이 요약 의무는 2025년 8월부터 신규 범용 모델에 적용, 이미 시장의 모델은 2027년 8월까지). Article 50 투명성 의무는 2026-08-02부터 적용; 그 이전 시장 출시 생성 시스템은 2026-12-02까지 기계 판독 마킹 추가. 파이프라인 거버넌스 함의: 모든 레코드가 수집부터 출처·라이선스·동의 상태·타임스탬프를 메타데이터로 — 바로 리네이지(아래)가 제공하는 것. 거버넌스는 최종 게이트가 아니라 모든 단계에 꿰인 메타데이터. [AI 거버넌스와 컴플라이언스](https://github.com/ombharatiya/ai-system-design-guide/blob/main/13-reliability-and-safety/04-ai-governance-and-compliance.md)(영문) 참고.
+**동의·라이선싱·출처**가 이제 위생이 아니라 규제 요건. EU AI Act 하 범용 모델 제공자는 저작권 정책을 유지하고 AI Office 필수 템플릿으로 학습 콘텐츠의 "충분히 상세한 요약"(데이터 출처·저작권 옵트아웃 존중 포함)을 발행해야(이 요약 의무는 2025년 8월부터 신규 범용 모델에 적용, 이미 시장의 모델은 2027년 8월까지). Article 50 투명성 의무는 2026-08-02부터 적용; 그 이전 시장 출시 생성 시스템은 2026-12-02까지 기계 판독 마킹 추가. 파이프라인 거버넌스 함의: 모든 레코드가 수집부터 출처·라이선스·동의 상태·타임스탬프를 메타데이터로 — 바로 리네이지(아래)가 제공하는 것. 거버넌스는 최종 게이트가 아니라 모든 단계에 꿰인 메타데이터. [AI 거버넌스와 컴플라이언스](../13-reliability-and-safety/04-ai-governance-and-compliance.md) 참고.
 
 **라이선스만이 아니라 획득 방법을 기록하라.** 미국 법원이 *학습*의 합법성과 *획득*의 합법성을 분리 중. Bartz v. Anthropic(2025)에서 법원은 책 학습을 공정 이용으로 판시했으나 해적 복사본으로 라이브러리 구축엔 확장 안 함, 사건은 15억 달러에 합의. 2026년 8월 Sony Music Publishing·Warner Chappell 등 음악 발행사가 가사·악보 담은 책 토렌팅 주장으로 같은 획득 이론에 Anthropic 제소, 미 정부는 The New York Times v. OpenAI에서 OpenAI 학습 공정 이용 입장을 지지하는 브리프 제출(2026-09-02 보도). 파이프라인엔 모든 출처에 **획득 채널**(라이선스 피드, robots 규칙 하 크롤, 구매, 사용자 기여, 토렌트·섀도 라이브러리) 출처 필드 — 오염 출처를 찾아 도려낼 수 있게. 교정 경로는 비쌈: Suno v6(2026-09)가 라이선스 음악으로 재학습, 구 모델 은퇴 선언.
 
@@ -127,7 +127,7 @@ CROSS-CUTTING   orchestration (Airflow/Dagster) · lineage (OpenLineage) · vers
 RAG에서 갈리는 꼬리:
 - **큐레이션이 볼륨을 이긴다.** 신중히 큐레이션된 작은 집합이 흔히 큰 평범한 것을 이김; 품질 삼요소는 난이도·품질·다양성. ("1,000이 10,000을 이긴다" 정확 수치는 예시이지 법칙 아님.)
 - **합성 데이터**(교사 모델로 작은 시드에서 Self-Instruct식 확장 후 필터)는 싸게 확장하나 부주의 생성 시 다양성 붕괴·모델 저하 위험이라 다양성이 일급 목표. [합성 데이터 생성](../03-training-and-adaptation/06-synthetic-data-generation.md) 참고.
-- **오염제거는 필수.** 플래그 결과(arXiv:2311.04850)는 *재표현·번역된* 테스트 항목이 n-gram 오염제거를 빠져나가고, 그런 데이터로 학습한 모델이 벤치를 프런티어 근처 점수로 과적합할 수 있음을 보고. 프런티어 모델 생성 합성 데이터조차 오염됨. 규칙: n-gram 겹침만이 아니라 임베딩·LLM 매칭으로 오염제거하고 매 평가 전 — 오염이 조용히 점수를 부풀리기 때문. [벤치마크와 리더보드](https://github.com/ombharatiya/ai-system-design-guide/blob/main/14-evaluation-and-observability/03-benchmarks-and-leaderboards.md)(영문) 참고.
+- **오염제거는 필수.** 플래그 결과(arXiv:2311.04850)는 *재표현·번역된* 테스트 항목이 n-gram 오염제거를 빠져나가고, 그런 데이터로 학습한 모델이 벤치를 프런티어 근처 점수로 과적합할 수 있음을 보고. 프런티어 모델 생성 합성 데이터조차 오염됨. 규칙: n-gram 겹침만이 아니라 임베딩·LLM 매칭으로 오염제거하고 매 평가 전 — 오염이 조용히 점수를 부풀리기 때문. [벤치마크와 리더보드](../14-evaluation-and-observability/03-benchmarks-and-leaderboards.md) 참고.
 
 ---
 
@@ -187,4 +187,4 @@ RAG에서 갈리는 꼬리:
 
 ---
 
-*이전: [대규모 프로덕션 RAG](14-production-rag-at-scale.md) | 다음: [에이전트 기초](https://github.com/ombharatiya/ai-system-design-guide/blob/main/07-agentic-systems/01-agent-fundamentals.md)(영문, 다음 섹션 번역 예정)*
+*이전: [대규모 프로덕션 RAG](14-production-rag-at-scale.md) | 다음: [에이전트 기초](../07-agentic-systems/01-agent-fundamentals.md)*

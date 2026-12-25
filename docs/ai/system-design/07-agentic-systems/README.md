@@ -65,13 +65,14 @@ flowchart LR
 | [10-evaluating-agentic-systems.md](10-evaluating-agentic-systems.md) | 궤적 평가, 현 에이전트 벤치마크와 보고 함정, 평가 무결성, 결정 모델 심판. |
 | [11-durable-execution.md](11-durable-execution.md) | 장기 에이전트의 크래시 생존: 이벤트 히스토리, 리플레이, 정확히 한 번 부작용, Temporal, 관리형 에이전트 런타임. |
 | [12-loop-engineering.md](12-loop-engineering.md) | 에이전트 주변 루프 엔지니어링: 네 루프 수준, 재귀적 자기 개선, 종료·예산 제어, 컨텍스트 부패, 검증, loopmaxxing 같은 안티패턴, 성숙 사다리. |
+| [13-long-running-and-async-agents.md](13-long-running-and-async-agents.md) | 몇 분~몇 시간 도는 에이전트: 비동기 도구 호출, 호출 상태와 멱등성, 할인 백그라운드 등급, MCP 이벤트, 늦은 승인, 막힘 출구, 예산과 중지 조건. |
 
 ## 동반 장
 
 - [도구 사용과 컴퓨터 에이전트](../17-tool-use-and-computer-agents/01-tool-use-landscape.md)가 OpenClaw·Computer Use·도구-에이전트 지형으로 이 섹션 확장.
-- [LangGraph 오케스트레이션](https://github.com/ombharatiya/ai-system-design-guide/blob/main/09-frameworks-and-tools/02-langgraph-orchestration.md)(영문)이 이 섹션 패턴의 가장 흔한 구현 프레임워크.
-- [에이전트 RAG](https://github.com/ombharatiya/ai-system-design-guide/blob/main/06-retrieval-systems/08-agentic-rag.md)(영문)가 에이전트와 검색 교차.
-- [신뢰성과 안전](https://github.com/ombharatiya/ai-system-design-guide/tree/main/13-reliability-and-safety)(영문)이 9장 샌드박싱 너머로 에이전트 안전 확장.
+- [LangGraph 오케스트레이션](../09-frameworks-and-tools/02-langgraph-orchestration.md)이 이 섹션 패턴의 가장 흔한 구현 프레임워크.
+- [에이전트 RAG](../06-retrieval-systems/08-agentic-rag.md)가 에이전트와 검색 교차.
+- [신뢰성과 안전](../13-reliability-and-safety/01-guardrails.md)이 9장 샌드박싱 너머로 에이전트 안전 확장.
 
 ## 핵심 요약
 

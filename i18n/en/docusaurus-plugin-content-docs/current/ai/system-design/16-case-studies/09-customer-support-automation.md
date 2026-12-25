@@ -5,7 +5,7 @@ description: "Korean-site mirror of the original English chapter from Om Bharati
 ---
 
 :::info[Source / License]
-Original (English) from [ai-system-design-guide](https://github.com/ombharatiya/ai-system-design-guide/blob/main/16-case-studies/09-customer-support-automation.md) by Om Bharatiya — MIT License, © 2026 Om Bharatiya. Reproduced with attribution; see [About · Source · License](https://github.com/ombharatiya/ai-system-design-guide/blob/main/index.md). Snapshot: upstream `f0d75cc` (2026-12-23). Links to not-yet-mirrored chapters point to the original repository.
+Original (English) from [ai-system-design-guide](https://github.com/ombharatiya/ai-system-design-guide/blob/main/16-case-studies/09-customer-support-automation.md) by Om Bharatiya — MIT License, © 2026 Om Bharatiya. Reproduced with attribution; see [About · Source · License](../index.md). Snapshot: upstream `f0d75cc` (2026-12-23). Links to not-yet-mirrored chapters point to the original repository.
 :::
 
 ## The Problem
@@ -125,7 +125,7 @@ flowchart LR
     SCORE -->|< 0.5| ESCALATE[Immediate Escalate]
 ```
 
-**Where the intent confidence comes from matters.** A number the LLM writes about itself is not a probability. A decision model returns one per option at about GPT-6 Luna's input price with no output charge, but test its "none of these" answer before you trust it here: in a November 2026 preprint on contact-center tasks (arXiv 2611.22949), eight of nine decision models caught only 6% to 27% of requests with no valid intent. For a router, a missed "none" is a wrong automatic answer, so measure it as its own metric and set thresholds per intent. See [Decision Models and Decision APIs](https://github.com/ombharatiya/ai-system-design-guide/blob/main/02-model-landscape/05-decision-models-and-decision-apis.md).
+**Where the intent confidence comes from matters.** A number the LLM writes about itself is not a probability. A decision model returns one per option at about GPT-6 Luna's input price with no output charge, but test its "none of these" answer before you trust it here: in a November 2026 preprint on contact-center tasks (arXiv 2611.22949), eight of nine decision models caught only 6% to 27% of requests with no valid intent. For a router, a missed "none" is a wrong automatic answer, so measure it as its own metric and set thresholds per intent. See [Decision Models and Decision APIs](../02-model-landscape/05-decision-models-and-decision-apis.md).
 
 **Key insight:** A VIP customer asking a simple question still goes to Hybrid path because the cost of a mistake is higher.
 

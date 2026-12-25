@@ -73,7 +73,7 @@ Two further controls:
 - **Write-gate shared memory.** Memory that many users can write to is a poisoning target. Asana (September 2026) lets anyone give an agent feedback on a task, but only admins and editors can commit it to permanent shared memory or delete from it; everyone else's feedback applies only to the current task.
 - **Operator-blind storage when required.** For memory the provider itself must not read, the reference design is client-held keys with enclave processing and publicly attested server software. Google described this for Private AI Compute on September 23, 2026, as a plan with no product dates.
 
-See [Agent Memory and State](https://github.com/ombharatiya/ai-system-design-guide/blob/main/07-agentic-systems/05-agent-memory-and-state.md) for memory poisoning and tenant-isolation interview questions.
+See [Agent Memory and State](../07-agentic-systems/05-agent-memory-and-state.md) for memory poisoning and tenant-isolation interview questions.
 
 ---
 

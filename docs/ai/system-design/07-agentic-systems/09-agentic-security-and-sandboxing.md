@@ -17,7 +17,7 @@ description: 에이전트는 정보를 "유출"할 뿐 아니라 "행동"한다 
 에이전트는 거대한 보안 전환을 대표한다: 단지 "정보를 유출"하는 게 아니라 **"행동한다"**. 에이전트 보안은 **액션 격리(Action Isolation)**와 **프록시 패턴(The Proxy Pattern)**에 집중하고, OWASP의 LLM Top 10 v2.0이 이제 과잉 권한·도구 탈출 같은 에이전트 특유 위험을 명시 분리한다.
 
 :::note
-프롬프트 인젝션 기초는 [05-prompting-and-context/08-prompt-injection-defense.md](https://github.com/ombharatiya/ai-system-design-guide/blob/main/05-prompting-and-context/08-prompt-injection-defense.md)(영문) 참고. 이 장은 에이전트 환경에서 인젝션의 *결과*에 집중한다.
+프롬프트 인젝션 기초는 [05-prompting-and-context/08-prompt-injection-defense.md](../05-prompting-and-context/08-prompt-injection-defense.md) 참고. 이 장은 에이전트 환경에서 인젝션의 *결과*에 집중한다.
 :::
 
 ---

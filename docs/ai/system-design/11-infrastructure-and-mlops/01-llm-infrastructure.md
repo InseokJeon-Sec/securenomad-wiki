@@ -70,7 +70,7 @@ def should_use_api(requirements: dict) -> bool:
 | Ollama | 하 | 좋음 | 개발, 소규모 |
 | llama.cpp | 하 | 좋음 | CPU 추론, 엣지 |
 
-**엔진을 핀하고 패치하라.** 서빙 엔진이 이제 CVE 밀도 높은 의존성이다. vLLM은 2026-08-11\~09-28에 20건 넘는 권고를 냈는데, `trust_remote_code=False`에서도 악성 저장소의 프로세서 코드를 실행한 모델 로드 RCE(CVE-2026-90553)와, 인증 없는 단일 요청으로 모든 테넌트의 엔진을 죽이는 결함(CVE-2026-93592)이 포함됐고 둘 다 0.28.0에서 고쳐졌다. vLLM 0.30.0 이상을 베이스라인으로. SGLang의 심각 권고 CVE-2026-7301·7302·7304는 영향 버전이 0.5.12까지인데 패치 버전이 기록돼 있지 않으니, 0.5.13 이상 핀 + 권고 대조 + ZMQ 소켓을 파드 안에 가두기. 버전·기능 상세는 [서빙 인프라](../04-inference-optimization/06-serving-infrastructure.md), 보안 관점은 [LLM 보안](https://github.com/ombharatiya/ai-system-design-guide/blob/main/12-security-and-access/01-llm-security.md)(영문).
+**엔진을 핀하고 패치하라.** 서빙 엔진이 이제 CVE 밀도 높은 의존성이다. vLLM은 2026-08-11\~09-28에 20건 넘는 권고를 냈는데, `trust_remote_code=False`에서도 악성 저장소의 프로세서 코드를 실행한 모델 로드 RCE(CVE-2026-90553)와, 인증 없는 단일 요청으로 모든 테넌트의 엔진을 죽이는 결함(CVE-2026-93592)이 포함됐고 둘 다 0.28.0에서 고쳐졌다. vLLM 0.30.0 이상을 베이스라인으로. SGLang의 심각 권고 CVE-2026-7301·7302·7304는 영향 버전이 0.5.12까지인데 패치 버전이 기록돼 있지 않으니, 0.5.13 이상 핀 + 권고 대조 + ZMQ 소켓을 파드 안에 가두기. 버전·기능 상세는 [서빙 인프라](../04-inference-optimization/06-serving-infrastructure.md), 보안 관점은 [LLM 보안](../12-security-and-access/01-llm-security.md).
 
 **서빙하는 가중치를 미러링하라.** 대부분의 오픈웨이트 파이프라인이 Hugging Face에서 체크포인트를 당겨오는데, NVIDIA가 2026-09-03 $12.93B에 인수한다고 밝혔다(종료일 미공개). 그 거래가 어떻게 끝나든, 미러링·검토된 내부 레지스트리에서 서빙하면 공급망·가용성 의존성이 사라지고, CVE-2026-90553 같은 악성 저장소 공격을 무디게 하는 통제책이 된다.
 

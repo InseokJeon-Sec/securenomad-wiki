@@ -107,7 +107,7 @@ flowchart TD
 
 **Load balancing** across multiple keys, regions, and providers multiplies your effective rate-limit headroom, which is the most direct structural fix for capacity failures.
 
-The caution to internalize: **blind retries amplify outages** by adding load during a failure. Backoff, jitter, circuit breakers, error-code classification, and `Retry-After` are what separate a gateway that fixes rate limits from one that worsens them. See [Reliability Patterns](https://github.com/ombharatiya/ai-system-design-guide/blob/main/13-reliability-and-safety/03-reliability-patterns.md).
+The caution to internalize: **blind retries amplify outages** by adding load during a failure. Backoff, jitter, circuit breakers, error-code classification, and `Retry-After` are what separate a gateway that fixes rate limits from one that worsens them. See [Reliability Patterns](../13-reliability-and-safety/03-reliability-patterns.md).
 
 ---
 
@@ -135,7 +135,7 @@ Treat versions and exact feature claims as point-in-time, and note that several 
 - **Do not let the gateway become the SPOF:** this is the central architectural risk. Run multiple stateless replicas behind a load balancer, externalize shared state (Redis for rate-limit and usage counters, a database for keys and spend), and health-check the replicas. A gateway that centralizes everything but runs as one instance has simply *moved* your single point of failure.
 - **Multi-region:** deploy replicas per region, route region-locally, and use cross-region/cross-provider fallback so a regional outage fails over elsewhere.
 - **Residency routing:** in-region processing is now selectable per request or per endpoint (Anthropic's `inference_geo`, OpenAI's residency endpoints and `us.`/`eu.` regional API domains, Bedrock and Google Cloud regional endpoints, us. and eu.openrouter.ai), and residency typically carries about a 10% price premium (OpenRouter states no surcharge). The gateway is the right place to pin residency per tenant, so only residency-bound traffic pays the premium, and to make sure a fallback chain never leaves the required geography.
-- **Caching and observability:** exact-match for identical prompts, semantic caching for near-duplicates, and OpenTelemetry spans carrying user/key, models attempted, failure reasons, the winning fallback, per-step latency, and exact cost. This is what makes the rate-limit failure mode visible instead of mysterious. See [Observability](https://github.com/ombharatiya/ai-system-design-guide/blob/main/14-evaluation-and-observability/02-observability.md).
+- **Caching and observability:** exact-match for identical prompts, semantic caching for near-duplicates, and OpenTelemetry spans carrying user/key, models attempted, failure reasons, the winning fallback, per-step latency, and exact cost. This is what makes the rate-limit failure mode visible instead of mysterious. See [Observability](../14-evaluation-and-observability/02-observability.md).
 
 ---
 
@@ -152,7 +152,7 @@ A gateway concentrates every provider key, every prompt and every response in on
 
 The design rules that follow:
 
-- **Never let a caller choose where credentials go.** Allowlist upstream hosts and strip client-supplied routing parameters (`api_base`, fallbacks) at the edge. It is the same issuer-binding rule as the MCP OAuth mix-up fix in [Access Control](https://github.com/ombharatiya/ai-system-design-guide/blob/main/12-security-and-access/02-access-control.md#agent-and-tool-authorization).
+- **Never let a caller choose where credentials go.** Allowlist upstream hosts and strip client-supplied routing parameters (`api_base`, fallbacks) at the edge. It is the same issuer-binding rule as the MCP OAuth mix-up fix in [Access Control](../12-security-and-access/02-access-control.md).
 - **Keep long-lived secrets out of the proxy where you can.** Inject per-request credentials from a vault (Envoy's `credentialOverride`), use workload identity instead of static provider keys (OpenAI made mTLS and X.509 workload identity federation GA on August 29, 2026), and give the remaining keys short lifetimes (OpenAI added key expiration on September 10).
 - **Treat the gateway as supply chain.** Pin versions and hashes, install from a mirrored index, subscribe to its advisories, and never expose admin or test endpoints to the internet.
 - **Assume it will be breached and limit the blast radius:** separate gateway deployments per trust zone, provider keys scoped per gateway, and spend caps per key so a stolen credential has a ceiling.

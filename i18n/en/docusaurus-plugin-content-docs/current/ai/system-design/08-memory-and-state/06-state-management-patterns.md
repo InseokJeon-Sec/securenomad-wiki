@@ -51,7 +51,7 @@ Industry has converged on **Cyclic Graphs** (State Machines).
 - **Nodes**: Functions that take the state and return an update.
 - **Edges**: Conditional logic that determines the next node based on state values (e.g., `if state['error'] -> goto 'recovery_node'`).
 
-LangGraph's lead has narrowed: CrewAI added checkpointing in 1.14, Microsoft Agent Framework ships workflow checkpointing and reconnectable background responses, and Google ADK 2.x added graph workflows. See [LangGraph Orchestration](https://github.com/ombharatiya/ai-system-design-guide/blob/main/09-frameworks-and-tools/02-langgraph-orchestration.md).
+LangGraph's lead has narrowed: CrewAI added checkpointing in 1.14, Microsoft Agent Framework ships workflow checkpointing and reconnectable background responses, and Google ADK 2.x added graph workflows. See [LangGraph Orchestration](../09-frameworks-and-tools/02-langgraph-orchestration.md).
 
 ---
 
@@ -73,7 +73,7 @@ In production, agents can run for minutes or hours.
 | **Durable workflow engine** (Temporal, Durable Functions) | The engine's event history | Retries, timers, and exactly-once workflow logic; model and tool calls become activities with retry policies | Determinism rules for workflow code; another system to run |
 | **Managed agent platform** (Claude Managed Agents, OpenAI Agents API, Bedrock Managed Agents in preview) | The provider's session | No loop or state store to operate; versioned agent configs; session budgets | Data residency and retention follow the vendor (the OpenAI Agents API, in public beta since September 10, 2026, is US residency only and has no ZDR); lock-in |
 
-Frontier labs use durable execution too (Temporal reported OpenAI's usage up 60x in under a year), and managed runtimes are attacking cold starts: AWS announced AgentCore Runtime V2 on September 18, 2026, reporting a P75 cold start of about 2 seconds versus roughly 5.4 to 30 seconds on the original runtime, billed at a higher rate for far fewer GB-hours (vendor-reported). The tradeoffs and an interview question on build versus rent are in [Durable Execution](https://github.com/ombharatiya/ai-system-design-guide/blob/main/07-agentic-systems/11-durable-execution.md#managed-agent-runtimes-renting-the-durable-loop).
+Frontier labs use durable execution too (Temporal reported OpenAI's usage up 60x in under a year), and managed runtimes are attacking cold starts: AWS announced AgentCore Runtime V2 on September 18, 2026, reporting a P75 cold start of about 2 seconds versus roughly 5.4 to 30 seconds on the original runtime, billed at a higher rate for far fewer GB-hours (vendor-reported). The tradeoffs and an interview question on build versus rent are in [Durable Execution](../07-agentic-systems/11-durable-execution.md).
 
 ---
 
@@ -89,7 +89,7 @@ Define the merge with a reducer (append, union, or last-writer-wins per field) r
 
 ## Time-Travel (State Rewriting)
 
-As covered in [Human-in-the-Loop Patterns](https://github.com/ombharatiya/ai-system-design-guide/blob/main/07-agentic-systems/08-human-in-the-loop-patterns.md), state management allows for **Human Intervention**.
+As covered in [Human-in-the-Loop Patterns](../07-agentic-systems/08-human-in-the-loop-patterns.md), state management allows for **Human Intervention**.
 - A developer can browse the session history, find a "bad turn," edit the state object at that specific timestamp, and **Re-run** the graph from that point.
 - **Treat a rewrite as a fork, not an edit.** On Claude Fable 5.1, Opus 5.5, and Sonnet 5.5, thinking blocks are bound to the exact prefix that produced them. Re-running from an edited checkpoint with the old thinking blocks still attached gets a 400 on accounts created on or after August 31, 2026 (or drops the blocks under the `drop_block` beta option). Replay from the edit point with fresh model calls, and keep the original branch for audit.
 
@@ -122,5 +122,5 @@ Opus 5.5 binds each thinking block to the model and to the exact conversation pr
 
 ---
 
-*Next: [Section 09: Frameworks and Tools](https://github.com/ombharatiya/ai-system-design-guide/blob/main/09-frameworks-and-tools/01-langchain-deep-dive.md)*
+*Next: [Section 09: Frameworks and Tools](../09-frameworks-and-tools/01-langchain-deep-dive.md)*
 

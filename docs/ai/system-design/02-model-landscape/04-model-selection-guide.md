@@ -381,4 +381,4 @@ class ModelCascade:
 
 ---
 
-*이전: [가격과 비용](03-pricing-and-costs.md) | 다음: [파인튜닝 가이드](https://github.com/ombharatiya/ai-system-design-guide/blob/main/03-training-and-adaptation/02-fine-tuning-strategies.md)*
+*이전: [가격과 비용](03-pricing-and-costs.md) | 다음: [결정 모델과 결정 API](05-decision-models-and-decision-apis.md)*

@@ -246,7 +246,7 @@ class InlineCompletion:
 
 벤치마크보다 라이선스를 먼저 읽어야 한다. Qwen3.8-Flash-Next는 Qwen Community License 1.0으로 배포되는데, 매출과 무관하게 모든 코딩 어시스턴트 사업에 별도 라이선스를 요구한다. 바로 이 제품이 여기에 해당한다.
 
-서빙 쪽에서는 추측 디코딩이 Medusa 이후로 넘어갔다. vLLM은 v0.33.0(2026년 11월)에서 Medusa와 MLP speculator를 완전히 제거했으므로 예전 `medusa` 설정은 업그레이드 시 실패한다. 현재 vLLM은 EAGLE-3, MTP, 드래프트 모델, DFlash 방식을 지원하며, Inco AI는 Qwen3.8-27B에서 DFlash 2로 2.7~3.4배 속도 향상을 보고했다(공급사 발표). 고정 버전 0.35.0은 현재의 보안 하한선이다. 이 릴리스조차 치명적 취약점이 있고 업스트림 수정 버전이 없는 `orjson`을 설치하므로, 고객 VPC에 이미지를 배포하기 전에 [AI 스택 패치](https://github.com/ombharatiya/ai-system-design-guide/blob/main/12-security-and-access/03-patching-and-secure-defaults.md)(영문)를 확인한다.
+서빙 쪽에서는 추측 디코딩이 Medusa 이후로 넘어갔다. vLLM은 v0.33.0(2026년 11월)에서 Medusa와 MLP speculator를 완전히 제거했으므로 예전 `medusa` 설정은 업그레이드 시 실패한다. 현재 vLLM은 EAGLE-3, MTP, 드래프트 모델, DFlash 방식을 지원하며, Inco AI는 Qwen3.8-27B에서 DFlash 2로 2.7~3.4배 속도 향상을 보고했다(공급사 발표). 고정 버전 0.35.0은 현재의 보안 하한선이다. 이 릴리스조차 치명적 취약점이 있고 업스트림 수정 버전이 없는 `orjson`을 설치하므로, 고객 VPC에 이미지를 배포하기 전에 [AI 스택 패치](../12-security-and-access/03-patching-and-secure-defaults.md)를 확인한다.
 
 ### 생성 서비스 (에이전트형 리팩터링)
 

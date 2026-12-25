@@ -8,7 +8,7 @@ description: "Korean-site mirror of the original English chapter from Om Bharati
 Original (English) from [ai-system-design-guide](https://github.com/ombharatiya/ai-system-design-guide/blob/main/05-prompting-and-context/08-prompt-injection-defense.md) by Om Bharatiya — MIT License, © 2026 Om Bharatiya. Reproduced with attribution; see [About · Source · License](../index.md). Snapshot: upstream `ed955b2` (2026-10-09). Links to not-yet-mirrored chapters point to the original repository.
 :::
 
-As LLMs become the "operating system" for applications, Prompt Injection is the new "SQL Injection." It is the #1 LLM risk in the OWASP LLM Top 10 (LLM01:2025), and modern defense treats it as an architectural concern, not just a prompt-writing one. This chapter covers the fundamentals; the layered production defense is in [LLM Security](https://github.com/ombharatiya/ai-system-design-guide/blob/main/12-security-and-access/01-llm-security.md#indirect-prompt-injection-ipi-defense-in-depth), and tool-specific attacks are in [Safety and Governance](../17-tool-use-and-computer-agents/07-safety-and-governance.md).
+As LLMs become the "operating system" for applications, Prompt Injection is the new "SQL Injection." It is the #1 LLM risk in the OWASP LLM Top 10 (LLM01:2025), and modern defense treats it as an architectural concern, not just a prompt-writing one. This chapter covers the fundamentals; the layered production defense is in [LLM Security](../12-security-and-access/01-llm-security.md), and tool-specific attacks are in [Safety and Governance](../17-tool-use-and-computer-agents/07-safety-and-governance.md).
 
 ## Table of Contents
 
@@ -103,7 +103,7 @@ The biggest risk in agentic systems is **Autonomous Privilege Escalation**.
 
 Check every agent against the **lethal trifecta** (Simon Willison's term): access to private data, exposure to untrusted content, and a way to communicate externally. Any agent with all three can be made to exfiltrate; remove one leg (usually external communication, via egress allowlists) rather than relying on detection.
 
-**Approval must bind to the executed action.** HITL assumes the action a human approves is the action that runs. A September 2026 study of coding-agent harnesses (arXiv 2609.38983) defines six "approval laundering" classes where they diverge (scope, argument, temporal, tool, delegation, semantic). A signed approval token eliminated delegation laundering and, in the paper's seeded construction, temporal laundering, but left scope and argument laundering largely in place. Approval is a layer, not a substitute for sandboxing. See [Human-in-the-Loop Patterns](https://github.com/ombharatiya/ai-system-design-guide/blob/main/07-agentic-systems/08-human-in-the-loop-patterns.md#approval-laundering).
+**Approval must bind to the executed action.** HITL assumes the action a human approves is the action that runs. A September 2026 study of coding-agent harnesses (arXiv 2609.38983) defines six "approval laundering" classes where they diverge (scope, argument, temporal, tool, delegation, semantic). A signed approval token eliminated delegation laundering and, in the paper's seeded construction, temporal laundering, but left scope and argument laundering largely in place. Approval is a layer, not a substitute for sandboxing. See [Human-in-the-Loop Patterns](../07-agentic-systems/08-human-in-the-loop-patterns.md).
 
 ---
 
@@ -151,5 +151,5 @@ Any artifact one agent writes and another reads is a propagation channel: emails
 
 ---
 
-*Next: [RAG Fundamentals](https://github.com/ombharatiya/ai-system-design-guide/blob/main/06-retrieval-systems/01-rag-fundamentals.md)*
+*Next: [RAG Fundamentals](../06-retrieval-systems/01-rag-fundamentals.md)*
 

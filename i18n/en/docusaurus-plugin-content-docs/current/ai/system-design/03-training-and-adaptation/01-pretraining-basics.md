@@ -31,7 +31,7 @@ Most modern LLMs are **Decoder-only** and use **Causal Language Modeling (CLM)**
 Loss = -sum(log P(token_i | token_1, ..., token_{i-1}))
 ```
 
-The model predicts the next token given the context. This simple objective, at scale, leads to emergent reasoning capabilities. Many current models add an auxiliary **multi-token prediction (MTP)** objective (DeepSeek-V3 popularized it), which both improves training signal and leaves behind draft heads that serving engines reuse for [speculative decoding](https://github.com/ombharatiya/ai-system-design-guide/blob/main/04-inference-optimization/03-speculative-decoding.md).
+The model predicts the next token given the context. This simple objective, at scale, leads to emergent reasoning capabilities. Many current models add an auxiliary **multi-token prediction (MTP)** objective (DeepSeek-V3 popularized it), which both improves training signal and leaves behind draft heads that serving engines reuse for [speculative decoding](../04-inference-optimization/03-speculative-decoding.md).
 
 ---
 

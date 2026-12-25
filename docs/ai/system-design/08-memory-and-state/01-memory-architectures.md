@@ -10,7 +10,7 @@ description: LLM 메모리가 "히스토리 버퍼"에서 3계층 인지 아키�
 
 # 메모리 아키텍처
 
-LLM 메모리는 "히스토리 버퍼"에서 **3계층 인지 아키텍처(Three-Tiered Cognitive Architecture)**로 진화했다. 이 계층은 인간 인지 시스템(L1-L3)을 모방해 속도·비용·회상 용량을 균형 잡는다. 프로덕션 에이전트 스택은 이제 자체 제작보다 전용 메모리 계층(Mem0·Zep·Letta·Cognee)이나 관리형 에이전트 플랫폼의 메모리 기능에 기댄다, 그리고 2026에 벡터·그래프에 셋째 기질이 합류: **평범한 파일**, git에 버전되고 경로로 탐색. 절차 메모리를 더한 에이전트 중심 4계층 관점은 [에이전트 메모리와 상태](https://github.com/ombharatiya/ai-system-design-guide/blob/main/07-agentic-systems/05-agent-memory-and-state.md)(영문) 참고.
+LLM 메모리는 "히스토리 버퍼"에서 **3계층 인지 아키텍처(Three-Tiered Cognitive Architecture)**로 진화했다. 이 계층은 인간 인지 시스템(L1-L3)을 모방해 속도·비용·회상 용량을 균형 잡는다. 프로덕션 에이전트 스택은 이제 자체 제작보다 전용 메모리 계층(Mem0·Zep·Letta·Cognee)이나 관리형 에이전트 플랫폼의 메모리 기능에 기댄다, 그리고 2026에 벡터·그래프에 셋째 기질이 합류: **평범한 파일**, git에 버전되고 경로로 탐색. 절차 메모리를 더한 에이전트 중심 4계층 관점은 [에이전트 메모리와 상태](../07-agentic-systems/05-agent-memory-and-state.md) 참고.
 
 ---
 

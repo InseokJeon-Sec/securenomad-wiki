@@ -57,7 +57,7 @@ description: 특정 용도에 맞게 모델 역량을 평가·비교하는 방�
 | "DeepSWE v1.1에서 세 모델이 74% 동률" | 같은 통과율이지만 과제당 비용: $2.36(Gemini 3.8 Flash, high), $4.43(GPT-6 Astra, xhigh), $11.84(Claude Opus 5, max) |
 | "Opus 5.5가 AA Intelligence Index 58로 선두" | Index v4.3.2, max effort, 안전장치 폴백 포함. v4.3(9/7 출시) 이전 점수는 다른 척도라 비교 불가 |
 
-따르는 규칙: **같은 하네스·같은 effort·같은 실행자 수치만 비교 가능하다.** 벤더 수치는 벤더 최적 구성에 대한 주장이지, 당신 환경에 대한 예측이 아니다. [벤치마크 장](https://github.com/ombharatiya/ai-system-design-guide/blob/main/14-evaluation-and-observability/03-benchmarks-and-leaderboards.md#harness-and-scaffold-variance)이 하네스 분산을 더 깊이 다룬다.
+따르는 규칙: **같은 하네스·같은 effort·같은 실행자 수치만 비교 가능하다.** 벤더 수치는 벤더 최적 구성에 대한 주장이지, 당신 환경에 대한 예측이 아니다. [벤치마크 장](../14-evaluation-and-observability/03-benchmarks-and-leaderboards.md)이 하네스 분산을 더 깊이 다룬다.
 
 ---
 

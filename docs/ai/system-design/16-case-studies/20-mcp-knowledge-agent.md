@@ -206,7 +206,7 @@ sequenceDiagram
 
 업스트림 MCP 서버가 스키마를 바꾸고, 에이전트의 계획 단계는 새 스키마를 쓰는데 프로덕션의 기존 MCP 클라이언트 래퍼가 깨진다. 프로토콜 자체도 이행 중이다. 2025-11-25 상태 유지 클라이언트와 2026-07-28 무상태 클라이언트가 공존하고, `pip install mcp`는 이제 `FastMCP`가 `MCPServer`로 바뀐 2.x SDK를 설치한다. 완화책: 에이전트 버전별 스키마 고정, SDK 버전 명시적 고정, 두 프로토콜 시대를 모두 시험하는 CI의 서버 버전 호환성 테스트, 새 MCP 서버 버전의 단계적 출시.
 
-이제 일정은 예측할 수 있다. 관리자들은 다음 리비전 `2027-03-30`의 목표일을 2027년 3월 30일로 확정했다(릴리스는 3월과 9월의 마지막 화요일, SDK 베타는 약 1.5개월 전). 그래서 팀은 릴리스에 반응하는 대신 SDK 베타에 맞춰 호환성 작업을 잡는다. 확장에 의존하기 전에 성숙도도 확인한다. 엔터프라이즈 인증은 Stable이고 Tasks, Skills, Server Cards, Events는 Beta여서 아직 깨질 수 있다. 팀이 지켜보는 것은 Events다. 새 Jira 티켓이나 Confluence 편집이 폴링 작업 대신 에이전트를 깨울 수 있기 때문이다. [장시간 실행·비동기 에이전트](https://github.com/ombharatiya/ai-system-design-guide/blob/main/07-agentic-systems/13-long-running-and-async-agents.md)(영문) 참고.
+이제 일정은 예측할 수 있다. 관리자들은 다음 리비전 `2027-03-30`의 목표일을 2027년 3월 30일로 확정했다(릴리스는 3월과 9월의 마지막 화요일, SDK 베타는 약 1.5개월 전). 그래서 팀은 릴리스에 반응하는 대신 SDK 베타에 맞춰 호환성 작업을 잡는다. 확장에 의존하기 전에 성숙도도 확인한다. 엔터프라이즈 인증은 Stable이고 Tasks, Skills, Server Cards, Events는 Beta여서 아직 깨질 수 있다. 팀이 지켜보는 것은 Events다. 새 Jira 티켓이나 Confluence 편집이 폴링 작업 대신 에이전트를 깨울 수 있기 때문이다. [장시간 실행·비동기 에이전트](../07-agentic-systems/13-long-running-and-async-agents.md) 참고.
 
 ### F8: 침해된 내부 MCP 서버
 
@@ -276,7 +276,7 @@ sequenceDiagram
 
 Snowflake, Confluence, Jira, Slack은 이제 모두 HTTP MCP 서버로 돈다(Slack은 공식 원격 서버). STDIO에 남은 것은 위에서 설명한 대로 샌드박스에 넣은 몇몇 레거시 내부 도구이며 각각 이전 티켓이 있다. 새 내부 서버는 처음부터 2026-07-28 리비전에 맞춰 HTTP 네이티브, 무상태로 만든다.
 
-SDK 쪽에도 이전이 있다. v1 TypeScript나 Python SDK에 남은 클라이언트와 서버는 OAuth mix-up 수정을 위해 9월 보안 릴리스(TypeScript 1.31.0, Python 1.30.0, 또는 2.2.0 계열)가 필요했고, Python 릴리스에는 요청 본문 4MiB 상한과 유휴 상태 유지 세션의 회수도 추가됐다. 10월에는 업그레이드만으로 끝나지 않는 TypeScript 항목이 두 가지 더 생겼다. 공유 서버·전송 유출을 고친 `server` 2.3.0(요청이나 세션마다 서버 하나로 구조를 바꿔야 함)과, 직접 켜야 하는 `expectedResource` audience 검사다. 12월에는 Python 서버의 의존성 항목이 추가됐다. `orjson`에 패치되지 않은 치명적 결함이 있고 그중 하나는 유효하게 서명된 JWT 페이로드의 파싱 결과를 바꿀 수 있어, 토큰 클레임은 표준 `json` 모듈로 파싱한다. 전체 스택의 최소 버전과 직접 켜야 하는 설정은 [AI 스택 패치와 안전한 기본값](https://github.com/ombharatiya/ai-system-design-guide/blob/main/12-security-and-access/03-patching-and-secure-defaults.md)(영문)에 있다.
+SDK 쪽에도 이전이 있다. v1 TypeScript나 Python SDK에 남은 클라이언트와 서버는 OAuth mix-up 수정을 위해 9월 보안 릴리스(TypeScript 1.31.0, Python 1.30.0, 또는 2.2.0 계열)가 필요했고, Python 릴리스에는 요청 본문 4MiB 상한과 유휴 상태 유지 세션의 회수도 추가됐다. 10월에는 업그레이드만으로 끝나지 않는 TypeScript 항목이 두 가지 더 생겼다. 공유 서버·전송 유출을 고친 `server` 2.3.0(요청이나 세션마다 서버 하나로 구조를 바꿔야 함)과, 직접 켜야 하는 `expectedResource` audience 검사다. 12월에는 Python 서버의 의존성 항목이 추가됐다. `orjson`에 패치되지 않은 치명적 결함이 있고 그중 하나는 유효하게 서명된 JWT 페이로드의 파싱 결과를 바꿀 수 있어, 토큰 클레임은 표준 `json` 모듈로 파싱한다. 전체 스택의 최소 버전과 직접 켜야 하는 설정은 [AI 스택 패치와 안전한 기본값](../12-security-and-access/03-patching-and-secure-defaults.md)에 있다.
 
 ## 뛰어난 면접 지원자가 다루는 것
 

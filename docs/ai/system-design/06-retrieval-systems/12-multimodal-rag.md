@@ -159,7 +159,7 @@ VLM은 멀티모달 RAG에서 두 역할: (1) 검색된 멀티모달 문맥에�
 | **구조화 출력** | 네이티브(`output_config.format`) | 네이티브 | 네이티브 |
 | **주의점** | 사고 항상 켜짐(Opus 5.5)·기본 켜짐(Sonnet 5.5); `content[0]`가 아닌 텍스트 블록 파싱 | OpenAI가 2026-09-25 동일 ID 하 GPT-6 Sol·Luna 이미지 이해 저하 버그 수정: 수정 전 이미지 평가 재실행 | 도입가 12/31 종료; 2027 정가로 예산 |
 
-전문 문서 파서(Cohere Parse, MinerU, jina-ocr-v1, Nemotron Parse 2.0)가 이제 페이지당 프런티어 VLM 비용의 일부로 표·바운딩 박스·읽기 순서의 Markdown 반환. 대량 추출 패스엔 먼저 비교; [OCR과 레이아웃 분석](https://github.com/ombharatiya/ai-system-design-guide/blob/main/10-document-processing/01-ocr-and-layout.md)(영문) 참고.
+전문 문서 파서(Cohere Parse, MinerU, jina-ocr-v1, Nemotron Parse 2.0)가 이제 페이지당 프런티어 VLM 비용의 일부로 표·바운딩 박스·읽기 순서의 Markdown 반환. 대량 추출 패스엔 먼저 비교; [OCR과 레이아웃 분석](../10-document-processing/01-ocr-and-layout.md) 참고.
 
 ### VLM 강화 수집 파이프라인
 
@@ -276,7 +276,7 @@ def extract_tables_from_page(page_image: bytes) -> list[dict]:
 - **Tabula/Camelot**: 규칙 기반 PDF 표 추출. 빠르나 복잡 레이아웃에 취약.
 - **Table Transformer(DETR 기반)**: 이미지에서 표 경계·셀 구조 탐지.
 - **Unstructured.io**: 휴리스틱과 ML 모델로 레이아웃 인식 파싱.
-- **문서 파싱 VLM**(Cohere Parse, MinerU 4.0, 플러그형 VLM 백엔드의 Docling): 표를 HTML·Markdown으로 바운딩 박스·읽기 순서와 함께 인라인 방출, 표-페이지 인용 유지. [OCR과 레이아웃 분석](https://github.com/ombharatiya/ai-system-design-guide/blob/main/10-document-processing/01-ocr-and-layout.md)(영문) 참고.
+- **문서 파싱 VLM**(Cohere Parse, MinerU 4.0, 플러그형 VLM 백엔드의 Docling): 표를 HTML·Markdown으로 바운딩 박스·읽기 순서와 함께 인라인 방출, 표-페이지 인용 유지. [OCR과 레이아웃 분석](../10-document-processing/01-ocr-and-layout.md) 참고.
 
 ### 전략 3: 표 인식 청킹
 

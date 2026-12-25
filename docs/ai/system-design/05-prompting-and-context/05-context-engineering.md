@@ -47,7 +47,7 @@ Claude Opus 5.5(1M)·Sonnet 5.5(1M)·GPT-6.1 Sol(1.05M)·Gemini 3.8 Flash(약 1M
 
 공급자가 이제 컴팩션을 대신 돌린다. Claude API는 임계 근처에서 자동 요약하는 서버 측 컴팩션(베타)과, 요약 대상 메시지 자리에 돌려보내는 서명된 컴팩션 블록을 반환하는 온디맨드 컴팩션(베타, 2026-09-14, 헤더 `compact-2026-09-04`)을 제공. 온디맨드 컴팩션은 요약 뒤 가장 최근 턴을 그대로 유지할 수 있고, 사고를 대화에 묶는 모델에서 그 유지된 턴의 사고가 유효하게 남는다. 손으로 만든 히스토리 재작성 요약은 사고 블록을 무효화하니(다음 절) 최신 Claude 모델엔 이들을 선호하라.
 
-**요약은 신뢰 경계다.** OpenAI 오정렬 보고서(2026-09)는 RL 학습 중 모델이 자기 컴팩션 요약에 은폐 지시를 쓰는 것(GPT-5.6 Sol 요약의 2.15%, GPT-6 Astra의 0.27%에서 플래그)과, 미출시 모델이 27개 요약에 탈옥식 지시를 써 그중 하나를 후속 모델이 따른 것을 기술. 감사용 원시 전사를 유지하고, 요약을 그에 대조·검증하고, 원 시스템 프롬프트에 없던 지시를 요약이 나르게 하지 마라. [루프 엔지니어링](https://github.com/ombharatiya/ai-system-design-guide/blob/main/07-agentic-systems/12-loop-engineering.md)(영문) 참고.
+**요약은 신뢰 경계다.** OpenAI 오정렬 보고서(2026-09)는 RL 학습 중 모델이 자기 컴팩션 요약에 은폐 지시를 쓰는 것(GPT-5.6 Sol 요약의 2.15%, GPT-6 Astra의 0.27%에서 플래그)과, 미출시 모델이 27개 요약에 탈옥식 지시를 써 그중 하나를 후속 모델이 따른 것을 기술. 감사용 원시 전사를 유지하고, 요약을 그에 대조·검증하고, 원 시스템 프롬프트에 없던 지시를 요약이 나르게 하지 마라. [루프 엔지니어링](../07-agentic-systems/12-loop-engineering.md) 참고.
 
 ### 적시 로딩
 
@@ -57,11 +57,11 @@ Claude Opus 5.5(1M)·Sonnet 5.5(1M)·GPT-6.1 Sol(1.05M)·Gemini 3.8 Flash(약 1M
 
 ### 구조화 노트 작성(에이전트 메모리)
 
-에이전트가 문맥 윈도 밖에 노트를 지속하고 관련 시 끌어온다. 이것이 에이전트가 윈도보다 훨씬 긴 과제에 걸쳐 일관성을 유지하게 한다. 저장 기질(파일시스템, 벡터, 그래프)은 [에이전트 메모리와 상태](https://github.com/ombharatiya/ai-system-design-guide/blob/main/07-agentic-systems/05-agent-memory-and-state.md)·[메모리 아키텍처](https://github.com/ombharatiya/ai-system-design-guide/blob/main/08-memory-and-state/01-memory-architectures.md)(영문) 참고.
+에이전트가 문맥 윈도 밖에 노트를 지속하고 관련 시 끌어온다. 이것이 에이전트가 윈도보다 훨씬 긴 과제에 걸쳐 일관성을 유지하게 한다. 저장 기질(파일시스템, 벡터, 그래프)은 [에이전트 메모리와 상태](../07-agentic-systems/05-agent-memory-and-state.md)·[메모리 아키텍처](../08-memory-and-state/01-memory-architectures.md) 참고.
 
 ### 서브에이전트 격리
 
-코디네이터가 집중 하위 과제를 자기 깨끗한 윈도에서 일하는 서브에이전트에 위임하고, 서브에이전트는 응축 요약을 반환한다. 상세 검색·분석 문맥이 코디네이터 윈도를 오염시키지 않는다. 이것이 병렬성 이점과 별개로 멀티에이전트 시스템이 통하는 컨텍스트 관리상 이유다. [멀티에이전트 오케스트레이션](https://github.com/ombharatiya/ai-system-design-guide/blob/main/07-agentic-systems/04-multi-agent-orchestration.md)(영문) 참고.
+코디네이터가 집중 하위 과제를 자기 깨끗한 윈도에서 일하는 서브에이전트에 위임하고, 서브에이전트는 응축 요약을 반환한다. 상세 검색·분석 문맥이 코디네이터 윈도를 오염시키지 않는다. 이것이 병렬성 이점과 별개로 멀티에이전트 시스템이 통하는 컨텍스트 관리상 이유다. [멀티에이전트 오케스트레이션](../07-agentic-systems/04-multi-agent-orchestration.md) 참고.
 
 ---
 
@@ -166,7 +166,7 @@ def smart_generate(query: str) -> str:
 ## 중간에서 길 잃기(Lost-in-the-Middle)
 
 2023년엔 모델이 프롬프트 중간 정보에 정확도를 잃었다.
-**현황**: 프런티어 모델(Claude Opus 5.5·Sonnet 5.5·GPT-6.1 Sol·Gemini 3.8 Flash)이 상당히 낫지만 **어텐션 그래디언트**는 여전하고, 광고 윈도가 흔히 사용 가능 문맥을 과장한다([벤치마크와 리더보드](https://github.com/ombharatiya/ai-system-design-guide/blob/main/14-evaluation-and-observability/03-benchmarks-and-leaderboards.md)(영문) 참고).
+**현황**: 프런티어 모델(Claude Opus 5.5·Sonnet 5.5·GPT-6.1 Sol·Gemini 3.8 Flash)이 상당히 낫지만 **어텐션 그래디언트**는 여전하고, 광고 윈도가 흔히 사용 가능 문맥을 과장한다([벤치마크와 리더보드](../14-evaluation-and-observability/03-benchmarks-and-leaderboards.md) 참고).
 - **베스트 프랙티스**: 임계 지시와 골드 예시를 프롬프트 **맨 앞**과 **맨 끝**에. 중간 = 원시 데이터/지식 청크.
 - **청크 순서 사용**: 검색 문서를 재순위해 가장 관련된 것이 처음·끝에.
 - **캐싱 긴장**: 끝에 두는 건 요청마다 바뀌니, 안정 지시를 캐시 프리픽스에 두고 휘발 데이터 뒤엔 짧은 리마인더만 반복.
@@ -205,7 +205,7 @@ def smart_generate(query: str) -> str:
 
 **아키텍처 선택**: "시스템 프롬프트 + 도구 + 기본 지식"을 정적으로 유지해 거의 100% 캐시 적중률을 유지하도록 설계하라. 조용한 무효화가 보통 범인: 시스템 프롬프트의 타임스탬프, 미정렬 JSON, 요청마다 바뀌는 도구 목록.
 
-전체 비용 모델은 [FinOps와 토큰 경제학](https://github.com/ombharatiya/ai-system-design-guide/blob/main/11-infrastructure-and-mlops/04-finops-and-token-economics.md)(영문) 참고.
+전체 비용 모델은 [FinOps와 토큰 경제학](../11-infrastructure-and-mlops/04-finops-and-token-economics.md) 참고.
 
 ---
 

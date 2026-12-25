@@ -411,7 +411,7 @@ OpenAI 프롬프트는 272K 이하, xAI는 200K 미만으로 유지하거나, �
 - **Gemini** 명시 캐시는 시간당 저장이 쌓이므로, 쓰고 나서 유휴인 캐시가 아끼는 것보다 더 들 수 있다.
 - **관측하라.** OpenAI Prompt Cache Diagnostics는 2026-09-08, Anthropic 캐시 진단은 2026-09-23 GA. 적중률을 SLO로 추적하라; 프롬프트 재작성과 모델 교체가 조용히 0으로 만든다.
 
-배치 할인(50%)은 OpenAI·Anthropic 모두 캐싱과 중첩된다. 이 할인이 서빙 스택 내 KV 재사용에 어떻게 매핑되는지는 [KV 캐시와 컨텍스트 캐싱](https://github.com/ombharatiya/ai-system-design-guide/blob/main/04-inference-optimization/02-kv-cache-and-context-caching.md)을 참고하라.
+배치 할인(50%)은 OpenAI·Anthropic 모두 캐싱과 중첩된다. 이 할인이 서빙 스택 내 KV 재사용에 어떻게 매핑되는지는 [KV 캐시와 컨텍스트 캐싱](../04-inference-optimization/02-kv-cache-and-context-caching.md)을 참고하라.
 
 ---
 

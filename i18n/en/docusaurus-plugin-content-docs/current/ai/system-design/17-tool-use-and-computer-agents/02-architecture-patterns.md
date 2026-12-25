@@ -5,7 +5,7 @@ description: "Korean-site mirror of the original English chapter from Om Bharati
 ---
 
 :::info[Source / License]
-Original (English) from [ai-system-design-guide](https://github.com/ombharatiya/ai-system-design-guide/blob/main/17-tool-use-and-computer-agents/02-architecture-patterns.md) by Om Bharatiya — MIT License, © 2026 Om Bharatiya. Reproduced with attribution; see [About · Source · License](https://github.com/ombharatiya/ai-system-design-guide/blob/main/index.md). Snapshot: upstream `f0d75cc` (2026-12-23). Links to not-yet-mirrored chapters point to the original repository.
+Original (English) from [ai-system-design-guide](https://github.com/ombharatiya/ai-system-design-guide/blob/main/17-tool-use-and-computer-agents/02-architecture-patterns.md) by Om Bharatiya — MIT License, © 2026 Om Bharatiya. Reproduced with attribution; see [About · Source · License](../index.md). Snapshot: upstream `f0d75cc` (2026-12-23). Links to not-yet-mirrored chapters point to the original repository.
 :::
 
 Every tool-use agent in 2026, from OpenClaw to Claude Code to the cloud agents in Grok Build (formerly Cursor), is built on one of a handful of core architecture patterns. Understanding these patterns lets you design agents from first principles rather than copying specific tools. This chapter breaks down each pattern with detailed diagrams, code examples, trade-offs, and guidance on when to use which.
@@ -85,7 +85,7 @@ The most widely deployed pattern in production. The LLM decides which tool to ca
 
 **Step 3: Execution and Contextualization**. The framework validates arguments (using Pydantic, Zod, or similar), calls the function, and injects the result back into the conversation as a new message with role `tool`.
 
-**When the tool takes minutes, do not block the loop.** Since December 9, 2026 the Claude Messages API accepts a `tool_result` with `status: "running"`: you answer the call at once, declare the `wait_20261101` tool, and send the final result later while Claude calls other tools or talks to the user. This replaces the fake "job started, poll me" tool. The API keeps no timer and does not track open calls, so your application owns the call table, deduplicates late results, and re-checks approval when the action lands. Text in another tool's output can look like a running call's result, so enforce approvals from your own records, never from what the model believes finished. For tools that return in seconds, an ordinary result is simpler. The full pattern is in [Long-Running and Async Agents](https://github.com/ombharatiya/ai-system-design-guide/blob/main/07-agentic-systems/13-long-running-and-async-agents.md).
+**When the tool takes minutes, do not block the loop.** Since December 9, 2026 the Claude Messages API accepts a `tool_result` with `status: "running"`: you answer the call at once, declare the `wait_20261101` tool, and send the final result later while Claude calls other tools or talks to the user. This replaces the fake "job started, poll me" tool. The API keeps no timer and does not track open calls, so your application owns the call table, deduplicates late results, and re-checks approval when the action lands. Text in another tool's output can look like a running call's result, so enforce approvals from your own records, never from what the model believes finished. For tools that return in seconds, an ordinary result is simpler. The full pattern is in [Long-Running and Async Agents](../07-agentic-systems/13-long-running-and-async-agents.md).
 
 ### Code Example: MCP Server + Client
 

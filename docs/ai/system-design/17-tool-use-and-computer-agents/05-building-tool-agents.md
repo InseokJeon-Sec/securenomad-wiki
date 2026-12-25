@@ -174,7 +174,7 @@ MCP Python SDK 2.0.0(2026년 7월 28일)부터 `pip install mcp`는 2.x를 설�
 - **Git 메타데이터는 실행 가능한 입력이다.** 2026.12.5 이전 `mcp-server-git`에는 저장소 자체의 config, 필터, 서브모듈이 명령을 실행하는 치명적 버그가 5건 있었고, `--repository`는 샌드박스가 아니다. `@modelcontextprotocol/server-filesystem`도 함께 2.4.2로 올린다.
 - **Host와 Origin 검사는 인증이 아니다.** 브라우저(DNS 리바인딩)는 막지만 `curl`은 막지 못한다. CircleCI의 MCP 서버는 0.19.2 이전까지 공유 토큰 모드에서 위조된 `Host: localhost`를 받아들였다.
 
-전체 스택의 최소 버전과 플래그를 켜야만 적용되는 수정은 [AI 스택 패치와 안전한 기본값](https://github.com/ombharatiya/ai-system-design-guide/blob/main/12-security-and-access/03-patching-and-secure-defaults.md)(영문)에 있다.
+전체 스택의 최소 버전과 플래그를 켜야만 적용되는 수정은 [AI 스택 패치와 안전한 기본값](../12-security-and-access/03-patching-and-secure-defaults.md)에 있다.
 
 최근 릴리스는 프로덕션에서 덮어쓰지 말고 유지해야 할 서버 기본값도 강화했다. TypeScript 2.1.0 이상과 현재 Python 릴리스는 요청 본문을 4MiB로 제한하고, Python 1.30.0과 2.2.0은 레거시 상태 유지 세션을 유휴 30분 뒤 닫으며 서버당 최대 10,000개로 제한한다.
 
@@ -330,7 +330,7 @@ MCP 서버 안에서 도구를 조합한다. `resolve_customer_issue` 도구 하
 {"type": "tool_result", "tool_use_id": "toolu_123", "status": "running"}
 ```
 
-`wait_20261101` 도구를 선언하면 Claude는 그동안 계속 일하고, 다른 도구를 호출하고, 사용자에게 답한다. API는 시간 제한을 두지 않고 열린 호출도 알려 주지 않으므로 애플리케이션이 세 가지를 책임진다. `tool_use_id`를 키로 하는 실행 중 호출의 내구성 있는 테이블, 늦거나 중복된 결과의 멱등 처리, 결과가 큰 행동이 반영될 때의 새 승인 검사다. 늦게 온 출력은 신뢰하지 않는다. 다른 도구 결과 속의 텍스트가 끝난 호출처럼 보일 수 있고, Anthropic은 모델이 이를 믿는 것을 API가 항상 막지는 못한다고 밝힌다. 설계 상세와 다른 공급사의 방식은 [장시간 실행·비동기 에이전트](https://github.com/ombharatiya/ai-system-design-guide/blob/main/07-agentic-systems/13-long-running-and-async-agents.md)(영문)에 있다.
+`wait_20261101` 도구를 선언하면 Claude는 그동안 계속 일하고, 다른 도구를 호출하고, 사용자에게 답한다. API는 시간 제한을 두지 않고 열린 호출도 알려 주지 않으므로 애플리케이션이 세 가지를 책임진다. `tool_use_id`를 키로 하는 실행 중 호출의 내구성 있는 테이블, 늦거나 중복된 결과의 멱등 처리, 결과가 큰 행동이 반영될 때의 새 승인 검사다. 늦게 온 출력은 신뢰하지 않는다. 다른 도구 결과 속의 텍스트가 끝난 호출처럼 보일 수 있고, Anthropic은 모델이 이를 믿는 것을 API가 항상 막지는 못한다고 밝힌다. 설계 상세와 다른 공급사의 방식은 [장시간 실행·비동기 에이전트](../07-agentic-systems/13-long-running-and-async-agents.md)에 있다.
 
 ### 언제 무엇을 쓰는가
 

@@ -101,7 +101,7 @@ flowchart TD
 
 **로드 밸런싱**을 여러 키·리전·제공자에 걸치면 실효 레이트 리밋 여유가 배가되고, 이게 용량 실패의 가장 직접적 구조 수정이다.
 
-내재화할 주의: **맹목 재시도는 장애를 증폭**한다, 실패 순간에 부하를 더해. 백오프·지터·서킷 브레이커·오류 코드 분류·`Retry-After`가 레이트 리밋을 고치는 게이트웨이와 악화시키는 게이트웨이를 가른다. [신뢰성 패턴](https://github.com/ombharatiya/ai-system-design-guide/blob/main/13-reliability-and-safety/03-reliability-patterns.md)(영문) 참고.
+내재화할 주의: **맹목 재시도는 장애를 증폭**한다, 실패 순간에 부하를 더해. 백오프·지터·서킷 브레이커·오류 코드 분류·`Retry-After`가 레이트 리밋을 고치는 게이트웨이와 악화시키는 게이트웨이를 가른다. [신뢰성 패턴](../13-reliability-and-safety/03-reliability-patterns.md) 참고.
 
 ---
 
@@ -129,7 +129,7 @@ flowchart TD
 - **게이트웨이가 SPOF 되지 않게:** 이게 중심 아키텍처 위험. 로드 밸런서 뒤 무상태 레플리카 여럿, 공유 상태 외부화(레이트 리밋·사용량 카운터엔 Redis, 키·지출엔 DB), 레플리카 헬스 체크. 모든 걸 중앙화하면서 단일 인스턴스로 도는 게이트웨이는 단일 장애점을 *옮겼을* 뿐.
 - **멀티 리전:** 리전별 레플리카 배포, 리전 로컬 라우팅, 리전 장애가 다른 곳으로 페일오버하게 교차 리전·교차 제공자 폴백.
 - **레지던시 라우팅:** 인리전 처리가 이제 요청·엔드포인트별 선택 가능(Anthropic `inference_geo`, OpenAI 레지던시 엔드포인트와 `us.`/`eu.` 리전 API 도메인, Bedrock·Google Cloud 리전 엔드포인트, us.·eu.openrouter.ai), 레지던시는 보통 약 10% 가격 프리미엄(OpenRouter는 추가금 없음 명시). 게이트웨이가 테넌트별 레지던시 핀의 적소라, 레지던시 바운드 트래픽만 프리미엄 지불하게 하고 폴백 체인이 필요 지역을 벗어나지 않게.
-- **캐싱과 관측성:** 동일 프롬프트엔 정확 매치, 근접 중복엔 시맨틱 캐싱, 사용자·키·시도 모델·실패 이유·이긴 폴백·단계별 지연·정확 비용을 담은 OpenTelemetry 스팬. 이게 레이트 리밋 실패 모드를 미스터리 대신 가시화한다. [관측성](https://github.com/ombharatiya/ai-system-design-guide/blob/main/14-evaluation-and-observability/02-observability.md)(영문) 참고.
+- **캐싱과 관측성:** 동일 프롬프트엔 정확 매치, 근접 중복엔 시맨틱 캐싱, 사용자·키·시도 모델·실패 이유·이긴 폴백·단계별 지연·정확 비용을 담은 OpenTelemetry 스팬. 이게 레이트 리밋 실패 모드를 미스터리 대신 가시화한다. [관측성](../14-evaluation-and-observability/02-observability.md) 참고.
 
 ---
 
@@ -146,7 +146,7 @@ flowchart TD
 
 따라오는 설계 규칙:
 
-- **호출자가 자격증명 목적지를 고르게 하지 말 것.** 업스트림 호스트 allowlist, 클라이언트 제공 라우팅 파라미터(`api_base`·폴백)를 엣지서 제거. [접근 제어](https://github.com/ombharatiya/ai-system-design-guide/blob/main/12-security-and-access/02-access-control.md)(영문)의 MCP OAuth mix-up 수정과 같은 발급자 바인딩 규칙.
+- **호출자가 자격증명 목적지를 고르게 하지 말 것.** 업스트림 호스트 allowlist, 클라이언트 제공 라우팅 파라미터(`api_base`·폴백)를 엣지서 제거. [접근 제어](../12-security-and-access/02-access-control.md)의 MCP OAuth mix-up 수정과 같은 발급자 바인딩 규칙.
 - **장기 비밀을 가능한 한 프록시 밖에.** 볼트에서 요청별 자격증명 주입(Envoy `credentialOverride`), 정적 제공자 키 대신 워크로드 ID(OpenAI가 2026-08-29 mTLS·X.509 워크로드 ID 페더레이션 GA), 남은 키는 단기 수명(OpenAI가 9/10 키 만료 추가).
 - **게이트웨이를 공급망으로 다뤄라.** 버전·해시 핀, 미러 인덱스서 설치, 권고 구독, admin·test 엔드포인트를 인터넷에 절대 노출 안 함.
 - **침해를 가정하고 폭발 반경 제한:** 신뢰 영역별 게이트웨이 분리, 게이트웨이별 스코프 제공자 키, 키별 지출 캡으로 탈취 자격증명에 천장.

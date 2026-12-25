@@ -91,7 +91,7 @@ The Mac side of that gap is closing. vllm-metal brings vLLM's continuous batchin
 
 ## Quantization for Local Serving
 
-Quantization is what makes local serving viable; the [Quantization Deep Dive](https://github.com/ombharatiya/ai-system-design-guide/blob/main/03-training-and-adaptation/07-quantization-deep-dive.md) covers the math, so here is just the deployment layer.
+Quantization is what makes local serving viable; the [Quantization Deep Dive](../03-training-and-adaptation/07-quantization-deep-dive.md) covers the math, so here is just the deployment layer.
 
 **GGUF** is the local-model format used by llama.cpp, Ollama, and LM Studio. Common quant levels trade quality for size: Q4_K_M is the practical sweet spot (roughly 1-3% quality loss versus FP16 at about a quarter of the size), Q5_K_M is noticeably better for code and reasoning at under ~1% loss, Q8_0 is effectively lossless at about half FP16, and Q2/Q3 save the most memory but degrade math and reasoning by 5-10% or more.
 
@@ -187,5 +187,5 @@ Start with the OS model and earn the right to bundle. Apple's on-device models s
 
 ---
 
-*Next: [Prompt Engineering Fundamentals](https://github.com/ombharatiya/ai-system-design-guide/blob/main/05-prompting-and-context/01-prompt-engineering-fundamentals.md)*
+*Next: [Prompt Engineering Fundamentals](../05-prompting-and-context/01-prompt-engineering-fundamentals.md)*
 

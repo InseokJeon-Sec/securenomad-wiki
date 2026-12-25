@@ -81,7 +81,7 @@ flowchart TB
 | 의료 특화 클라우드 STT | ElevenLabs `scribe_v3_live_medical`(실시간, 2026년 11월 23일, ElevenAgents 안에서 `turn_v3` 턴 모델에 묶임) 또는 Scribe v2 Medical(배치). Deepgram `nova-3-medical`(임상), 약품명이 많은 워크플로에는 `nova-3-pharma`(2026년 9월 17일). AssemblyAI Medical Mode(`"domain": "medical-v1"`, Universal-3.6 Pro Realtime에 시간당 +$0.15, 누락되는 임상 엔티티 약 20% 감소, 공급사 발표. 3.7 모델에서의 제공 여부는 확인 필요) | 동일한 BAA 요구사항 | 분 단위 | 임상 어휘가 더 낫다. 자체 병동 녹음으로 검증한다 |
 | 온프레미스 스트리밍 모델 | NVIDIA `nemotron-3.5-asr-streaming-0.6b`(OpenMDW 라이선스, 상업적 사용 허용. 청크 크기 80~1,120ms 선택 가능) | 오디오가 네트워크를 벗어나지 않음 | GPU 서버와 운영 비용. 활용률이 높을 때만 저렴함 | 업데이트, 확장, 장애 조치, 정확도 평가를 직접 책임진다. 완성된 녹음을 두 번째로 처리할 때는 Cohere Transcribe 2(Apache 2.0, 2026년 12월 7일)가 파일 전체를 다루는 개방형 선택지다 |
 
-**이 설계의 선택:** 기본은 무보존 조건의 BAA 아래 의료 특화 클라우드 STT다. 보안 정책이 오디오 반출을 금지하거나 병동 연결이 불안정한 곳에는 온프레미스 스트리밍 모델을 쓴다. 둘 다 하나의 인터페이스 뒤에 두어 파이프라인의 나머지를 건드리지 않고 사이트별로 전환할 수 있다. 온프레미스 모델의 청크 크기가 지연 조절 장치다. 작을수록 지연이 줄고 정확도를 잃는다. 환자 오디오는 수십 년 동안 민감하므로, 공급사 점검표에서 BAA 옆에 양자내성 TLS 지원을 넣는다. [AI 스택 패치와 안전한 기본값](https://github.com/ombharatiya/ai-system-design-guide/blob/main/12-security-and-access/03-patching-and-secure-defaults.md)(영문) 참고.
+**이 설계의 선택:** 기본은 무보존 조건의 BAA 아래 의료 특화 클라우드 STT다. 보안 정책이 오디오 반출을 금지하거나 병동 연결이 불안정한 곳에는 온프레미스 스트리밍 모델을 쓴다. 둘 다 하나의 인터페이스 뒤에 두어 파이프라인의 나머지를 건드리지 않고 사이트별로 전환할 수 있다. 온프레미스 모델의 청크 크기가 지연 조절 장치다. 작을수록 지연이 줄고 정확도를 잃는다. 환자 오디오는 수십 년 동안 민감하므로, 공급사 점검표에서 BAA 옆에 양자내성 TLS 지원을 넣는다. [AI 스택 패치와 안전한 기본값](../12-security-and-access/03-patching-and-secure-defaults.md) 참고.
 
 **왜 로컬 GPU의 Whisper Large v3가 아닌가.** 몇 년 전에는 이 설계의 기본값이었지만 지금은 이유가 있다.
 

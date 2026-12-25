@@ -149,7 +149,7 @@ Defenses that belong in the retrieval layer, not the prompt:
 - **Verified-contact allowlists** for high-risk answer types (support numbers, payment portals, login URLs): answer only from a curated registry, or refuse and link to the official site.
 - **Provenance in the answer**: cite the domain next to any contact detail so users can spot a mismatch.
 
-See [LLM Security](https://github.com/ombharatiya/ai-system-design-guide/blob/main/12-security-and-access/01-llm-security.md) for indirect prompt injection through retrieved content.
+See [LLM Security](../12-security-and-access/01-llm-security.md) for indirect prompt injection through retrieved content.
 
 ---
 
@@ -190,5 +190,5 @@ Advanced RAG is a **deterministic pipeline** (Linear: Rewrite -> Search -> Reran
 
 ---
 
-*Previous: [Prompt Injection Defense](https://github.com/ombharatiya/ai-system-design-guide/blob/main/05-prompting-and-context/08-prompt-injection-defense.md) | Next: [Chunking Strategies](02-chunking-strategies.md)*
+*Previous: [Prompt Injection Defense](../05-prompting-and-context/08-prompt-injection-defense.md) | Next: [Chunking Strategies](02-chunking-strategies.md)*
 

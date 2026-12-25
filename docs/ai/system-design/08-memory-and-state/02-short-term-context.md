@@ -21,7 +21,7 @@ description: 추론이 일어나는 고속 인터페이스인 단기 컨텍스�
 2. **처리**: GPU가 새 토큰의 KV 캐시 계산.
 3. **축출**: 한계 도달 시 새것 공간 위해 옛 토큰 제거.
 
-호스팅 API에선 축출을 직접 제어 않음; 보내는 것을 제어. 최신 Claude 모델엔 제약 있음: 이전 턴을 편집하면 안 됨, 아니면 그 뒤 사고 블록 무효. 거기 축출은 메시지 목록 재작성이 아니라 제공자 컴팩션이나 컨텍스트 편집으로([컨텍스트 엔지니어링](https://github.com/ombharatiya/ai-system-design-guide/blob/main/05-prompting-and-context/05-context-engineering.md)(영문) 참고).
+호스팅 API에선 축출을 직접 제어 않음; 보내는 것을 제어. 최신 Claude 모델엔 제약 있음: 이전 턴을 편집하면 안 됨, 아니면 그 뒤 사고 블록 무효. 거기 축출은 메시지 목록 재작성이 아니라 제공자 컴팩션이나 컨텍스트 편집으로([컨텍스트 엔지니어링](../05-prompting-and-context/05-context-engineering.md) 참고).
 
 ---
 
@@ -30,7 +30,7 @@ description: 추론이 일어나는 고속 인터페이스인 단기 컨텍스�
 현대 추론 엔진(vLLM·SGLang·TensorRT-LLM)이 **PagedAttention**이나 동등한 블록 기반 할당기 사용.
 - **아이디어**: 문맥에 연속 GPU 메모리 블록 할당 대신, 메모리를 **블록**(페이지)으로 쪼갬.
 - **효율**: vLLM 논문이 이전 서빙 시스템이 단편화·과예약으로 KV 캐시 메모리 60-80% 낭비 측정; 페이징이 낭비를 4% 아래로 줄여 같은 하드웨어서 상당히 큰 배치 크기·긴 문맥 윈도 허용.
-- **티어**: KV 캐시가 이제 GPU HBM서 호스트 DRAM으로, 그다음 로컬 디스크·오브젝트 스토리지·피어 노드로 넘침(vLLM이 v0.28.0에 디스크 티어 추가; SGLang HiCache가 GPU·CPU·스토리지 걸침), 그래서 긴 세션 프리픽스가 GPU 축출 생존. [PagedAttention](https://github.com/ombharatiya/ai-system-design-guide/blob/main/04-inference-optimization/05-paged-attention.md)·[KV 캐시와 컨텍스트 캐싱](https://github.com/ombharatiya/ai-system-design-guide/blob/main/04-inference-optimization/02-kv-cache-and-context-caching.md)(영문) 참고.
+- **티어**: KV 캐시가 이제 GPU HBM서 호스트 DRAM으로, 그다음 로컬 디스크·오브젝트 스토리지·피어 노드로 넘침(vLLM이 v0.28.0에 디스크 티어 추가; SGLang HiCache가 GPU·CPU·스토리지 걸침), 그래서 긴 세션 프리픽스가 GPU 축출 생존. [PagedAttention](../04-inference-optimization/05-paged-attention.md)·[KV 캐시와 컨텍스트 캐싱](../04-inference-optimization/02-kv-cache-and-context-caching.md) 참고.
 
 ---
 

@@ -363,4 +363,4 @@ Loopmaxxing은 반복 많으면 자동으로 어려운 문제 푼다는 믿음, 
 
 ---
 
-*다음: [메모리 아키텍처](https://github.com/ombharatiya/ai-system-design-guide/blob/main/08-memory-and-state/01-memory-architectures.md)*
+*다음: [장시간 실행·비동기 에이전트](13-long-running-and-async-agents.md)*

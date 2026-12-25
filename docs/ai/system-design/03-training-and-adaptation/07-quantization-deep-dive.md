@@ -82,7 +82,7 @@ Hopper 이후 NVIDIA Transformer Engine(및 AMD MI300급)에서 하드웨어 네
 - **BF16 KV 캐시**: 토큰당 128 KiB, 128K 토큰 ≈ 16 GB(BF16 가중치만큼), 1M 토큰 ≈ 128 GB.
 - **FP8 KV 캐시**: 그 절반(토큰당 64 KiB); **4비트 KV**: 1/4.
 
-**뉘앙스**: 서빙 엔진(vLLM·SGLang·TensorRT-LLM)은 쓰기 시 KV를 양자화하므로, FP8 KV는 작은 품질 비용으로 GPU당 동시 장문맥 요청 수를 대략 2배로 하며, 그래서 FP4 가중치 + FP8 KV가 기본 짝이다. 2026년 더 큰 레버는 dtype이 아니라 아키텍처다: DeepSeek V4.1-Flash는 압축 희소 어텐션으로 FP4 메인 KV를 저장해 토큰당 전역 KV 약 890바이트, BF16 Llama-3.1-70B의 토큰당 320 KiB 대비. [KV 캐시와 컨텍스트 캐싱](https://github.com/ombharatiya/ai-system-design-guide/blob/main/04-inference-optimization/02-kv-cache-and-context-caching.md) 참고.
+**뉘앙스**: 서빙 엔진(vLLM·SGLang·TensorRT-LLM)은 쓰기 시 KV를 양자화하므로, FP8 KV는 작은 품질 비용으로 GPU당 동시 장문맥 요청 수를 대략 2배로 하며, 그래서 FP4 가중치 + FP8 KV가 기본 짝이다. 2026년 더 큰 레버는 dtype이 아니라 아키텍처다: DeepSeek V4.1-Flash는 압축 희소 어텐션으로 FP4 메인 KV를 저장해 토큰당 전역 KV 약 890바이트, BF16 Llama-3.1-70B의 토큰당 320 KiB 대비. [KV 캐시와 컨텍스트 캐싱](../04-inference-optimization/02-kv-cache-and-context-caching.md) 참고.
 
 ---
 

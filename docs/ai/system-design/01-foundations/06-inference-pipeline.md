@@ -320,7 +320,7 @@ Result: if the target accepts 4, it adds 1 of its own: 5 tokens for one
 - 이제 배포사가 가중치와 함께 드래프터를 제공하므로, 셀프 호스트 처리량 추정은 추측이 켜진 것으로 가정해야 하고, 평가 동등성 점검은 실제 서빙하는 추측 경로로 돌려야 한다.
 - MLPerf Inference v6.1(2026년 9월)은 gpt-oss-120b Interactive 시나리오에서 추측 디코딩을 허용하므로, 그 테스트 결과에 포함될 수 있다.
 
-전체 설명은 [추측 디코딩](https://github.com/ombharatiya/ai-system-design-guide/blob/main/04-inference-optimization/03-speculative-decoding.md)을 참고하라.
+전체 설명은 [추측 디코딩](../04-inference-optimization/03-speculative-decoding.md)을 참고하라.
 
 ---
 
@@ -754,4 +754,4 @@ Llama 3.x 70B 서빙 예(GQA, 8 KV 헤드):
 
 ---
 
-*이전: [임베딩과 벡터 공간](05-embeddings-and-vector-spaces.md) | 다음: [모델 분류 체계](https://github.com/ombharatiya/ai-system-design-guide/blob/main/02-model-landscape/01-model-taxonomy.md)*
+*이전: [임베딩과 벡터 공간](05-embeddings-and-vector-spaces.md) | 다음: [모델 분류 체계](../02-model-landscape/01-model-taxonomy.md)*

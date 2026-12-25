@@ -66,7 +66,7 @@ description: 세션 간 지속을 제공하는 장기 메모리(L2·L3) — 에�
 - **쓰기 게이트 공유 메모리.** 많은 사용자가 쓸 수 있는 메모리는 오염 표적. Asana(2026-09)가 누구나 과제에 에이전트 피드백 주게 하나, 관리자·편집자만 영구 공유 메모리에 커밋·삭제 가능; 나머지 피드백은 현 과제만 적용.
 - **필요 시 운영자 블라인드 저장.** 제공자 자신이 못 읽어야 하는 메모리엔 참조 설계가 클라이언트 보유 키 + 엔클레이브 처리 + 공개 어테스트 서버 소프트웨어. Google이 2026-09-23 Private AI Compute용으로 제품 날짜 없는 계획으로 기술.
 
-메모리 오염·테넌트 격리 면접 질문은 [에이전트 메모리와 상태](https://github.com/ombharatiya/ai-system-design-guide/blob/main/07-agentic-systems/05-agent-memory-and-state.md)(영문) 참고.
+메모리 오염·테넌트 격리 면접 질문은 [에이전트 메모리와 상태](../07-agentic-systems/05-agent-memory-and-state.md) 참고.
 
 ---
 

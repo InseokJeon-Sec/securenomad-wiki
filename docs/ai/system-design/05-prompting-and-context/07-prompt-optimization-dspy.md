@@ -10,7 +10,7 @@ description: 알고리즘이 프롬프트를 자동 최적화하는 LLM 파이�
 
 # 프롬프트 최적화(DSPy)
 
-프롬프팅이 "손튜닝" 시대에서 "프로그램형" 시대로 옮겨갔다. **DSPy(Declarative Self-improving Language Programs)** 는 프롬프트가 알고리즘으로 자동 최적화되는 LLM 파이프라인 구축의 사실상 표준이다. 현 릴리스는 DSPy 3.4.0(2026-09-25)이고, 3.x 라인은 강조점을 프롬프트 텍스트 최적화(MIPROv2)에서 반성·프로그램 구조 최적화(GEPA, 3.3의 Flex)로 옮겼다. 프레임워크 심층은 [DSPy](https://github.com/ombharatiya/ai-system-design-guide/blob/main/09-frameworks-and-tools/05-dspy.md)(영문); 이 장은 프롬프팅 아이디어를 다룬다.
+프롬프팅이 "손튜닝" 시대에서 "프로그램형" 시대로 옮겨갔다. **DSPy(Declarative Self-improving Language Programs)** 는 프롬프트가 알고리즘으로 자동 최적화되는 LLM 파이프라인 구축의 사실상 표준이다. 현 릴리스는 DSPy 3.4.0(2026-09-25)이고, 3.x 라인은 강조점을 프롬프트 텍스트 최적화(MIPROv2)에서 반성·프로그램 구조 최적화(GEPA, 3.3의 Flex)로 옮겼다. 프레임워크 심층은 [DSPy](../09-frameworks-and-tools/05-dspy.md); 이 장은 프롬프팅 아이디어를 다룬다.
 
 ## DSPy 철학: 프로그래밍 vs 프롬프팅
 

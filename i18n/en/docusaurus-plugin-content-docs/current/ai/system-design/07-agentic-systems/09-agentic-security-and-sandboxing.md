@@ -11,7 +11,7 @@ Original (English) from [ai-system-design-guide](https://github.com/ombharatiya/
 Agents represent a massive security shift: they don't just "leak information," they **"take actions."** Agentic security focuses on **Action Isolation** and **The Proxy Pattern**, and OWASP's LLM Top 10 v2.0 now explicitly carves out agent-specific risks like excessive agency and tool exfiltration.
 
 > [!NOTE]
-> For Prompt Injection fundamentals, see [05-prompting-and-context/08-prompt-injection-defense.md](https://github.com/ombharatiya/ai-system-design-guide/blob/main/05-prompting-and-context/08-prompt-injection-defense.md). This chapter focuses on the *consequences* of injection in agentic environments.
+> For Prompt Injection fundamentals, see [05-prompting-and-context/08-prompt-injection-defense.md](../05-prompting-and-context/08-prompt-injection-defense.md). This chapter focuses on the *consequences* of injection in agentic environments.
 
 ## Table of Contents
 

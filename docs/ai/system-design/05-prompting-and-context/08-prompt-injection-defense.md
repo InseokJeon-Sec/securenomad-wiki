@@ -12,7 +12,7 @@ description: LLM 애플리케이션의 새로운 SQL 인젝션 — 직접·간�
 
 # 프롬프트 인젝션과 방어
 
-LLM이 애플리케이션의 "운영체제"가 되면서 프롬프트 인젝션은 새로운 "SQL 인젝션"이다. OWASP LLM Top 10의 1위 위험(LLM01:2025)이고, 현대 방어는 이를 프롬프트 작성이 아니라 아키텍처 관심사로 다룬다. 이 장은 기초를 다루고; 계층형 프로덕션 방어는 [LLM 보안](https://github.com/ombharatiya/ai-system-design-guide/blob/main/12-security-and-access/01-llm-security.md)(영문), 도구별 공격은 [안전과 거버넌스](../17-tool-use-and-computer-agents/07-safety-and-governance.md)에 있다.
+LLM이 애플리케이션의 "운영체제"가 되면서 프롬프트 인젝션은 새로운 "SQL 인젝션"이다. OWASP LLM Top 10의 1위 위험(LLM01:2025)이고, 현대 방어는 이를 프롬프트 작성이 아니라 아키텍처 관심사로 다룬다. 이 장은 기초를 다루고; 계층형 프로덕션 방어는 [LLM 보안](../12-security-and-access/01-llm-security.md), 도구별 공격은 [안전과 거버넌스](../17-tool-use-and-computer-agents/07-safety-and-governance.md)에 있다.
 
 ## 프롬프트 인젝션이란?
 
@@ -94,7 +94,7 @@ Simon Willison이 2023년 패턴을 제안; Google DeepMind **CaMeL**(2025)은 �
 
 모든 에이전트를 **치명적 삼요소**(Simon Willison 용어)에 대해 점검하라: 사적 데이터 접근, 신뢰 못 할 콘텐츠 노출, 외부 통신 수단. 셋을 모두 가진 에이전트는 유출당할 수 있다; 탐지에 기대지 말고 한 다리(보통 외부 통신, 이그레스 허용목록으로)를 제거하라.
 
-**승인은 실행되는 행동에 묶여야 한다.** HITL은 인간이 승인한 행동이 실행되는 행동이라 가정한다. 2026년 9월 코딩 에이전트 하네스 연구(arXiv 2609.38983)는 이들이 갈라지는 여섯 "승인 세탁" 부류(범위, 인자, 시간, 도구, 위임, 의미)를 정의. 서명된 승인 토큰이 위임 세탁을 없앴고 논문의 시드 구성에서 시간 세탁도 없앴으나, 범위·인자 세탁은 대체로 남겼다. 승인은 계층이지 샌드박싱의 대체가 아니다. [휴먼 인 더 루프 패턴](https://github.com/ombharatiya/ai-system-design-guide/blob/main/07-agentic-systems/08-human-in-the-loop-patterns.md)(영문) 참고.
+**승인은 실행되는 행동에 묶여야 한다.** HITL은 인간이 승인한 행동이 실행되는 행동이라 가정한다. 2026년 9월 코딩 에이전트 하네스 연구(arXiv 2609.38983)는 이들이 갈라지는 여섯 "승인 세탁" 부류(범위, 인자, 시간, 도구, 위임, 의미)를 정의. 서명된 승인 토큰이 위임 세탁을 없앴고 논문의 시드 구성에서 시간 세탁도 없앴으나, 범위·인자 세탁은 대체로 남겼다. 승인은 계층이지 샌드박싱의 대체가 아니다. [휴먼 인 더 루프 패턴](../07-agentic-systems/08-human-in-the-loop-patterns.md) 참고.
 
 ---
 
@@ -142,4 +142,4 @@ RAG에서 LLM은 사용자가 직접 통제 못 할 외부 데이터(PDF, 웹페
 
 ---
 
-*다음: [RAG 기초](https://github.com/ombharatiya/ai-system-design-guide/blob/main/06-retrieval-systems/01-rag-fundamentals.md)(영문, 다음 섹션 번역 예정)*
+*다음: [RAG 기초](../06-retrieval-systems/01-rag-fundamentals.md)*

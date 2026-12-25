@@ -5,7 +5,7 @@ description: "Korean-site mirror of the original English chapter from Om Bharati
 ---
 
 :::info[Source / License]
-Original (English) from [ai-system-design-guide](https://github.com/ombharatiya/ai-system-design-guide/blob/main/16-case-studies/05-content-moderation.md) by Om Bharatiya — MIT License, © 2026 Om Bharatiya. Reproduced with attribution; see [About · Source · License](https://github.com/ombharatiya/ai-system-design-guide/blob/main/index.md). Snapshot: upstream `f0d75cc` (2026-12-23). Links to not-yet-mirrored chapters point to the original repository.
+Original (English) from [ai-system-design-guide](https://github.com/ombharatiya/ai-system-design-guide/blob/main/16-case-studies/05-content-moderation.md) by Om Bharatiya — MIT License, © 2026 Om Bharatiya. Reproduced with attribution; see [About · Source · License](../index.md). Snapshot: upstream `f0d75cc` (2026-12-23). Links to not-yet-mirrored chapters point to the original repository.
 :::
 
 This case study covers designing an AI-powered content moderation system for a social platform handling millions of posts daily.
@@ -250,7 +250,7 @@ class NuanceReviewer:
         return json.loads(response.text)
 ```
 
-**A cheaper step to pilot between Tiers 2 and 3.** Decision models now take media, not only text: Gemini Decision 2 (December 15, 2026, `v1beta` on the Gemini API) answers typed yes/no, choice, and score questions over text, images, audio, video, and PDFs at $0.10 per 1M input tokens with no output charge. At this pipeline's ~2.5K input tokens that is about $0.00025 a post, roughly 20x below Tier 3, so one request could ask a separate question per policy category and send only the uncertain posts to the LLM. Two traps are specific to moderation. Google's own input safety filter rejects the whole request with HTTP 400, so the worst content is exactly what comes back unanswered: treat a 400 as an escalation, never as a pass. And no rationale is returned, so anything a moderator or an appeal will read still needs Tier 3. Fit thresholds per category on human labels; see [Decision Models and Decision APIs](https://github.com/ombharatiya/ai-system-design-guide/blob/main/02-model-landscape/05-decision-models-and-decision-apis.md).
+**A cheaper step to pilot between Tiers 2 and 3.** Decision models now take media, not only text: Gemini Decision 2 (December 15, 2026, `v1beta` on the Gemini API) answers typed yes/no, choice, and score questions over text, images, audio, video, and PDFs at $0.10 per 1M input tokens with no output charge. At this pipeline's ~2.5K input tokens that is about $0.00025 a post, roughly 20x below Tier 3, so one request could ask a separate question per policy category and send only the uncertain posts to the LLM. Two traps are specific to moderation. Google's own input safety filter rejects the whole request with HTTP 400, so the worst content is exactly what comes back unanswered: treat a 400 as an escalation, never as a pass. And no rationale is returned, so anything a moderator or an appeal will read still needs Tier 3. Fit thresholds per category on human labels; see [Decision Models and Decision APIs](../02-model-landscape/05-decision-models-and-decision-apis.md).
 
 ---
 

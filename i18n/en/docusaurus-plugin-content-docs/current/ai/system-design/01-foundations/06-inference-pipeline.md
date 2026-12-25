@@ -331,7 +331,7 @@ Medusa heads, the 2024 favorite, are no longer documented in vLLM (the `medusa` 
 - Publishers now ship drafters with the weights, so self-host throughput estimates should assume speculation is on, and eval parity checks should run through the same speculative path you serve.
 - MLPerf Inference v6.1 (September 2026) allows speculative decoding in the gpt-oss-120b Interactive scenario, so results on that test may include it.
 
-See [Speculative Decoding](https://github.com/ombharatiya/ai-system-design-guide/blob/main/04-inference-optimization/03-speculative-decoding.md) for the full treatment.
+See [Speculative Decoding](../04-inference-optimization/03-speculative-decoding.md) for the full treatment.
 
 ---
 
@@ -770,5 +770,5 @@ The mistake to avoid is sizing KV with query heads instead of KV heads: that giv
 
 ---
 
-*Previous: [Embeddings and Vector Spaces](05-embeddings-and-vector-spaces.md) | Next: [Model Taxonomy](https://github.com/ombharatiya/ai-system-design-guide/blob/main/02-model-landscape/01-model-taxonomy.md)*
+*Previous: [Embeddings and Vector Spaces](05-embeddings-and-vector-spaces.md) | Next: [Model Taxonomy](../02-model-landscape/01-model-taxonomy.md)*
 

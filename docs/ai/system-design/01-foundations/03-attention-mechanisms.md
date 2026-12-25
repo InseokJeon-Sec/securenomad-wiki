@@ -361,7 +361,7 @@ MLA는 DeepSeek 밖으로 퍼졌고(Kimi K2가 사용, Tencent Hy4·GLM-5.3-Flas
 API 공급사(OpenAI, Gemini, Anthropic, DeepSeek)는 **컨텍스트 캐싱(프롬프트 캐싱)**을 제공한다.
 - **작동 방식**: 긴 "프리픽스"(예: 10만 토큰 법전)의 KV 텐서를 미리 계산·저장했다가, 이후 요청이 같은 바이트로 시작하면 재사용.
 - **지연 이점**: 캐시된 프리픽스의 프리필을 건너뛰므로, 프롬프트가 공유되는 비율만큼 TTFT가 절감된다.
-- **비용 이점**: 캐시 읽기는 현재 대부분의 OpenAI·Anthropic·Google 모델에서 입력의 0.1배, Claude Opus 5.5와 GPT-6.1 Sol은 0.05배, Claude Fable 5.1은 0.025배로 과금된다. 다른 벤더는 다르다(xAI Grok 4.7은 0.25배; DeepSeek V4.1-Flash 캐시 적중은 0.02배). 쓰기는 추가 비용이 든다: OpenAI GPT-5.6 이후는 1.25배(고정 30분 TTL), Anthropic 5분 캐싱도 1.25배, Anthropic 1시간 캐시는 2배이며, Google은 대신 명시적 캐시 저장을 시간당 과금한다. 최신 요율은 [가격과 비용](https://github.com/ombharatiya/ai-system-design-guide/blob/main/02-model-landscape/03-pricing-and-costs.md), 설계 패턴은 [KV 캐시와 컨텍스트 캐싱](https://github.com/ombharatiya/ai-system-design-guide/blob/main/04-inference-optimization/02-kv-cache-and-context-caching.md)을 참고하라.
+- **비용 이점**: 캐시 읽기는 현재 대부분의 OpenAI·Anthropic·Google 모델에서 입력의 0.1배, Claude Opus 5.5와 GPT-6.1 Sol은 0.05배, Claude Fable 5.1은 0.025배로 과금된다. 다른 벤더는 다르다(xAI Grok 4.7은 0.25배; DeepSeek V4.1-Flash 캐시 적중은 0.02배). 쓰기는 추가 비용이 든다: OpenAI GPT-5.6 이후는 1.25배(고정 30분 TTL), Anthropic 5분 캐싱도 1.25배, Anthropic 1시간 캐시는 2배이며, Google은 대신 명시적 캐시 저장을 시간당 과금한다. 최신 요율은 [가격과 비용](../02-model-landscape/03-pricing-and-costs.md), 설계 패턴은 [KV 캐시와 컨텍스트 캐싱](../04-inference-optimization/02-kv-cache-and-context-caching.md)을 참고하라.
 
 ### 슬라이딩 윈도 어텐션(SWA)
 레이어의 어텐션을 고정 창(Mistral 7B: 4,096 토큰)으로 제한해, 그 레이어의 KV 캐시가 문맥에 따라 더 이상 증가하지 않게 한다. 현대 모델은 장거리 회상이 살아남도록 SWA 레이어를 소수의 전역 레이어와 번갈아 둔다. Gemma 3은 전역 레이어당 지역 5개, MiMo-V2.6-Pro는 슬라이딩 윈도 60개(128토큰 창)와 전역 10개를 쓴다.

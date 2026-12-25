@@ -158,7 +158,7 @@ See [Knowledge Distillation](05-knowledge-distillation.md) for the broader treat
 
 **Rough needs (orders of magnitude, not promises):** distillation wants 10^5 to 10^6 high-quality teacher traces at standard SFT compute; RLVR wants thousands to tens of thousands of *verifiable* prompts curated to the difficulty band, with rollouts (not the gradient step) as the cost bottleneck. DeepSeek-R1's post-training was reported at roughly 147K H800 GPU-hours, well beyond hobbyist scale though less than commonly assumed.
 
-**Evaluation traps:** report pass@1 *and* pass@k (pass@1 alone hides the sampling-vs-capability distinction); use multiple base families (the Spurious Rewards artifact); check reasoning faithfulness, not just final answers; watch response-length drift as a reward-hacking smoke alarm; and guard against benchmark contamination by preferring held-out or fresh competition sets. See [Benchmarks and Leaderboards](https://github.com/ombharatiya/ai-system-design-guide/blob/main/14-evaluation-and-observability/03-benchmarks-and-leaderboards.md).
+**Evaluation traps:** report pass@1 *and* pass@k (pass@1 alone hides the sampling-vs-capability distinction); use multiple base families (the Spurious Rewards artifact); check reasoning faithfulness, not just final answers; watch response-length drift as a reward-hacking smoke alarm; and guard against benchmark contamination by preferring held-out or fresh competition sets. See [Benchmarks and Leaderboards](../14-evaluation-and-observability/03-benchmarks-and-leaderboards.md).
 
 **Maturity:** distillation and GRPO/DAPO recipes for math and code with clean verifiers are mature and reproducible. On-policy distillation (now with a contested mechanism), GSPO for MoE, and mid-training as a deliberate stage are maturing fast. Whether RLVR adds new capability, and how to extend it cleanly beyond verifiable domains without reintroducing reward hacking through rubric judges, is genuinely unsettled, so anchor on the mechanisms (group baseline, length normalization, dynamic sampling, dense-vs-sparse supervision, edge-of-competence data) rather than any single leaderboard number.
 
@@ -207,5 +207,5 @@ I stop treating the CoT as the primary control and demote it to one signal among
 
 ---
 
-*Next: [Inference Fundamentals](https://github.com/ombharatiya/ai-system-design-guide/blob/main/04-inference-optimization/01-inference-fundamentals.md)*
+*Next: [Inference Fundamentals](../04-inference-optimization/01-inference-fundamentals.md)*
 

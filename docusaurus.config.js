@@ -141,6 +141,11 @@ const config = {
 
   onBrokenLinks: 'throw',
 
+  // `:::info 제목`(공백형) 안내 상자 문법을 그대로 지원
+  markdown: {
+    mdx1Compat: {admonitions: true},
+  },
+
   i18n: {
     defaultLocale: 'ko',
     locales: ['ko', 'en'],

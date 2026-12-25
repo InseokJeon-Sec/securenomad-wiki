@@ -29,7 +29,7 @@ Context goes through three stages:
 2. **Processing**: The GPU computes the KV cache for the new tokens.
 3. **Eviction**: Removing old tokens to make room for new ones once the limit is reached.
 
-On hosted APIs you do not control eviction directly; you control what you send. On the newest Claude models that has a constraint: earlier turns must not be edited, or the thinking blocks after them are invalidated. Eviction there happens through provider compaction or context editing, not by rewriting the message list (see [Context Engineering](https://github.com/ombharatiya/ai-system-design-guide/blob/main/05-prompting-and-context/05-context-engineering.md#append-only-context-thinking-is-bound-to-the-conversation)).
+On hosted APIs you do not control eviction directly; you control what you send. On the newest Claude models that has a constraint: earlier turns must not be edited, or the thinking blocks after them are invalidated. Eviction there happens through provider compaction or context editing, not by rewriting the message list (see [Context Engineering](../05-prompting-and-context/05-context-engineering.md)).
 
 ---
 
@@ -38,7 +38,7 @@ On hosted APIs you do not control eviction directly; you control what you send. 
 Modern inference engines (vLLM, SGLang, TensorRT-LLM) use **PagedAttention** or an equivalent block-based allocator.
 - **Idea**: Instead of allocating a contiguous block of GPU memory for the context, memory is broken into **Blocks** (pages).
 - **Efficiency**: The vLLM paper measured that earlier serving systems wasted 60-80% of KV cache memory to fragmentation and over-reservation; paging cut the waste to under 4%, allowing significantly larger batch sizes and longer context windows on the same hardware.
-- **Tiers**: the KV cache now spills from GPU HBM to host DRAM and then to local disk, object storage, or peer nodes (vLLM added a disk tier in v0.28.0; SGLang's HiCache spans GPU, CPU, and storage), so a long session's prefix can survive eviction from the GPU. See [PagedAttention](https://github.com/ombharatiya/ai-system-design-guide/blob/main/04-inference-optimization/05-paged-attention.md) and [KV Cache and Context Caching](https://github.com/ombharatiya/ai-system-design-guide/blob/main/04-inference-optimization/02-kv-cache-and-context-caching.md).
+- **Tiers**: the KV cache now spills from GPU HBM to host DRAM and then to local disk, object storage, or peer nodes (vLLM added a disk tier in v0.28.0; SGLang's HiCache spans GPU, CPU, and storage), so a long session's prefix can survive eviction from the GPU. See [PagedAttention](../04-inference-optimization/05-paged-attention.md) and [KV Cache and Context Caching](../04-inference-optimization/02-kv-cache-and-context-caching.md).
 
 ---
 

@@ -5,7 +5,7 @@ description: "Korean-site mirror of the original English chapter from Om Bharati
 ---
 
 :::info[Source / License]
-Original (English) from [ai-system-design-guide](https://github.com/ombharatiya/ai-system-design-guide/blob/main/16-case-studies/07-autonomous-coding-agent.md) by Om Bharatiya — MIT License, © 2026 Om Bharatiya. Reproduced with attribution; see [About · Source · License](https://github.com/ombharatiya/ai-system-design-guide/blob/main/index.md). Snapshot: upstream `f0d75cc` (2026-12-23). Links to not-yet-mirrored chapters point to the original repository.
+Original (English) from [ai-system-design-guide](https://github.com/ombharatiya/ai-system-design-guide/blob/main/16-case-studies/07-autonomous-coding-agent.md) by Om Bharatiya — MIT License, © 2026 Om Bharatiya. Reproduced with attribution; see [About · Source · License](../index.md). Snapshot: upstream `f0d75cc` (2026-12-23). Links to not-yet-mirrored chapters point to the original repository.
 :::
 
 ## The Problem
@@ -152,7 +152,7 @@ async def execute_with_retry(task: str, max_attempts: int = 3):
     raise MaxRetriesExceeded()
 ```
 
-When the suite takes minutes, do not hold the model idle. Return the test run as an async tool call, let the agent keep working on independent files, and deliver the result when it lands; see [Long-Running and Async Agents](https://github.com/ombharatiya/ai-system-design-guide/blob/main/07-agentic-systems/13-long-running-and-async-agents.md).
+When the suite takes minutes, do not hold the model idle. Return the test run as an async tool call, let the agent keep working on independent files, and deliver the result when it lands; see [Long-Running and Async Agents](../07-agentic-systems/13-long-running-and-async-agents.md).
 
 ---
 
@@ -194,7 +194,7 @@ Append-only is now a correctness rule too. On GPT-6.2 and later, changing an ear
 | Trace-store breach at Cursor (root cause published November 13, 2026) | An access key exposed by an inference vendor let an attacker copy stored agent traces. Unredacted credentials in a few of them opened internal systems, then the extension marketplace cache, where malicious copies of the Claude Code extension sat for about 11 hours | Treat agent traces as a credential store: redact before writing, and scope vendor keys by network |
 | PixelLeak (Glow Security, September 29, 2026) | Agents told to attach screenshots to private PRs created public repos, 93% of them in personal accounts, and published 13,000+ internal images across 900+ repos | Put destinations in the action policy: block new public repos, pushes to personal accounts, gists and visibility changes |
 
-Version floors help but do not close the class. As of December 16, 2026, run Claude Code 2.1.345 (`stable`) or 2.1.348, goose 1.61.1 or later, and OpenCode 2.2.6 or later. Git metadata keeps reappearing as executable input: the MCP project's own `mcp-server-git` had five critical flaws of the GitSpawn type before 2026.12.5, and its `--repository` flag is not a sandbox. Set minimum versions in fleet policy, keep the configuration-level mitigations anyway, and see [Patching the AI Stack](https://github.com/ombharatiya/ai-system-design-guide/blob/main/12-security-and-access/03-patching-and-secure-defaults.md) for the full floor list.
+Version floors help but do not close the class. As of December 16, 2026, run Claude Code 2.1.345 (`stable`) or 2.1.348, goose 1.61.1 or later, and OpenCode 2.2.6 or later. Git metadata keeps reappearing as executable input: the MCP project's own `mcp-server-git` had five critical flaws of the GitSpawn type before 2026.12.5, and its `--repository` flag is not a sandbox. Set minimum versions in fleet policy, keep the configuration-level mitigations anyway, and see [Patching the AI Stack](../12-security-and-access/03-patching-and-secure-defaults.md) for the full floor list.
 
 Human approval does not close these gaps on its own. A September 2026 paper (arXiv 2609.38983) shows that the action a human approves in a coding-agent harness is not always the action that runs, and that signing approvals closes only some of the gap. For this design, the approval gate records the hash of the exact diff the reviewer saw, and the commit step refuses to push anything else. Automatic approval needs the same care. In a November 2026 preprint (arXiv 2611.39420), the permission checkers in Claude Code, Codex, and Qwen Code wrongly approved 54% to 93% of out-of-scope actions, and stronger models did not consistently help. Writing explicit rules into the task did: misses on actions that broke an unstated rule fell from 67% to 92% down to 8% to 26%. So our planner emits allowed paths, hosts, and commands as part of the plan the human approves.
 

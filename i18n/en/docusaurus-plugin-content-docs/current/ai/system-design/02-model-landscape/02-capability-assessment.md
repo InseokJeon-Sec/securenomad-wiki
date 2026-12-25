@@ -71,7 +71,7 @@ Every score needs six labels before it means anything: **benchmark version, harn
 | "Three models tie at 74% on DeepSWE v1.1" | Same pass rate at $2.36 per task (Gemini 3.8 Flash, high), $4.43 (GPT-6 Astra, xhigh) and $11.84 (Claude Opus 5, max) |
 | "Opus 5.5 leads the AA Intelligence Index at 58" | Index v4.3.2, max effort, with safeguard fallback. Scores from before v4.3 (launched September 7) are on a different scale and cannot be compared |
 
-The rule that follows: **only same-harness, same-effort, same-runner numbers are comparable.** A vendor number is a claim about the vendor's best configuration, not a prediction for yours. The [benchmarks chapter](https://github.com/ombharatiya/ai-system-design-guide/blob/main/14-evaluation-and-observability/03-benchmarks-and-leaderboards.md#harness-and-scaffold-variance) covers harness variance in more depth.
+The rule that follows: **only same-harness, same-effort, same-runner numbers are comparable.** A vendor number is a claim about the vendor's best configuration, not a prediction for yours. The [benchmarks chapter](../14-evaluation-and-observability/03-benchmarks-and-leaderboards.md) covers harness variance in more depth.
 
 ---
 

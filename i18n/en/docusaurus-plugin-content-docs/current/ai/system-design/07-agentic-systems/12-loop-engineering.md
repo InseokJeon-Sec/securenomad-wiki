@@ -373,5 +373,5 @@ Context rot is silent quality degradation as the transcript grows with stale ins
 
 ---
 
-*Next: [Memory Architectures](https://github.com/ombharatiya/ai-system-design-guide/blob/main/08-memory-and-state/01-memory-architectures.md)*
+*Next: [Long-Running and Async Agents](13-long-running-and-async-agents.md)*
 

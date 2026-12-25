@@ -5,7 +5,7 @@ description: "Korean-site mirror of the original English chapter from Om Bharati
 ---
 
 :::info[Source / License]
-Original (English) from [ai-system-design-guide](https://github.com/ombharatiya/ai-system-design-guide/blob/main/16-case-studies/14-fraud-detection.md) by Om Bharatiya — MIT License, © 2026 Om Bharatiya. Reproduced with attribution; see [About · Source · License](https://github.com/ombharatiya/ai-system-design-guide/blob/main/index.md). Snapshot: upstream `f0d75cc` (2026-12-23). Links to not-yet-mirrored chapters point to the original repository.
+Original (English) from [ai-system-design-guide](https://github.com/ombharatiya/ai-system-design-guide/blob/main/16-case-studies/14-fraud-detection.md) by Om Bharatiya — MIT License, © 2026 Om Bharatiya. Reproduced with attribution; see [About · Source · License](../index.md). Snapshot: upstream `f0d75cc` (2026-12-23). Links to not-yet-mirrored chapters point to the original repository.
 :::
 
 ## The Problem
@@ -201,4 +201,4 @@ A: We track the "insult rate": percentage of legitimate customers blocked. Each 
 
 ---
 
-*Related chapters: [Evaluation and Observability](https://github.com/ombharatiya/ai-system-design-guide/tree/main/14-evaluation-and-observability), [Reliability Patterns](../13-reliability-and-safety/03-reliability-patterns.md)*
+*Related chapters: [Evaluation and Observability](../14-evaluation-and-observability/01-llm-evaluation.md), [Reliability Patterns](../13-reliability-and-safety/03-reliability-patterns.md)*

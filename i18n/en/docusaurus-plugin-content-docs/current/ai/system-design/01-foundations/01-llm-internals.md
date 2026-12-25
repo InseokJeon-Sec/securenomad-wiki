@@ -10,7 +10,7 @@ Original (English) from [ai-system-design-guide](https://github.com/ombharatiya/
 
 The architectural core of modern LLMs: transformers, MoE, attention math, RoPE, GQA, KV cache, and the inference-optimal scaling shift driving 2026 model design.
 
-This chapter covers the core concepts behind large language models. Understanding these internals is essential for making informed architectural decisions about AI systems. For practical implications of these architectural choices, see [Inference Optimization](https://github.com/ombharatiya/ai-system-design-guide/tree/main/04-inference-optimization) (KV cache, PagedAttention), [Model Taxonomy](https://github.com/ombharatiya/ai-system-design-guide/blob/main/02-model-landscape/01-model-taxonomy.md) (MoE models in production), and [Glossary](https://github.com/ombharatiya/ai-system-design-guide/blob/main/GLOSSARY.md) for definitions of MoE, RoPE, ALiBi, GQA, MLA.
+This chapter covers the core concepts behind large language models. Understanding these internals is essential for making informed architectural decisions about AI systems. For practical implications of these architectural choices, see [Inference Optimization](../04-inference-optimization/01-inference-fundamentals.md) (KV cache, PagedAttention), [Model Taxonomy](../02-model-landscape/01-model-taxonomy.md) (MoE models in production), and [Glossary](https://github.com/ombharatiya/ai-system-design-guide/blob/main/GLOSSARY.md) for definitions of MoE, RoPE, ALiBi, GQA, MLA.
 
 ## Table of Contents
 

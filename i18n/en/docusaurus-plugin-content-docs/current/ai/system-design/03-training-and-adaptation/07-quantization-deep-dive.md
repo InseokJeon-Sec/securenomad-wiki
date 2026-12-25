@@ -92,7 +92,7 @@ In long-context serving, the **KV Cache** often consumes more VRAM than the mode
 - **BF16 KV cache**: 128 KiB per token, so 128K tokens ≈ 16 GB (as much as the BF16 weights) and 1M tokens ≈ 128 GB.
 - **FP8 KV cache**: half that (64 KiB per token); **4-bit KV**: a quarter.
 
-**Nuance**: Serving engines (vLLM, SGLang, TensorRT-LLM) quantize KV on write, so FP8 KV roughly doubles the number of concurrent long-context requests per GPU at small quality cost, which is why FP4 weights plus FP8 KV is the default pairing. The bigger lever in 2026 is architecture, not dtype: DeepSeek V4.1-Flash stores FP4 main KV with compressed sparse attention for about 890 bytes per token of global KV, versus 320 KiB per token for a BF16 Llama-3.1-70B. See [KV Cache and Context Caching](https://github.com/ombharatiya/ai-system-design-guide/blob/main/04-inference-optimization/02-kv-cache-and-context-caching.md).
+**Nuance**: Serving engines (vLLM, SGLang, TensorRT-LLM) quantize KV on write, so FP8 KV roughly doubles the number of concurrent long-context requests per GPU at small quality cost, which is why FP4 weights plus FP8 KV is the default pairing. The bigger lever in 2026 is architecture, not dtype: DeepSeek V4.1-Flash stores FP4 main KV with compressed sparse attention for about 890 bytes per token of global KV, versus 320 KiB per token for a BF16 Llama-3.1-70B. See [KV Cache and Context Caching](../04-inference-optimization/02-kv-cache-and-context-caching.md).
 
 ---
 

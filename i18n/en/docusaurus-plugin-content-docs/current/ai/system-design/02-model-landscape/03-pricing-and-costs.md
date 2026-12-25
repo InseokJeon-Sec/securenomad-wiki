@@ -605,7 +605,7 @@ Two lessons. First, with caching the prefix stops being the cost driver: cached 
 - **Gemini** explicit caches accrue storage per hour, so a cache that is written and then idles can cost more than it saves.
 - **Observe it.** OpenAI's Prompt Cache Diagnostics went GA on September 8, 2026 and Anthropic's cache diagnostics on September 23. Track hit rate as an SLO; prompt rewrites and model bumps silently zero it.
 
-Batch discounts (50%) stack with caching at both OpenAI and Anthropic. For how these discounts map to KV reuse inside the serving stack, see [KV Cache and Context Caching](https://github.com/ombharatiya/ai-system-design-guide/blob/main/04-inference-optimization/02-kv-cache-and-context-caching.md).
+Batch discounts (50%) stack with caching at both OpenAI and Anthropic. For how these discounts map to KV reuse inside the serving stack, see [KV Cache and Context Caching](../04-inference-optimization/02-kv-cache-and-context-caching.md).
 
 ---
 

@@ -100,7 +100,7 @@ Similarity = cosine(doc_embedding, query_embedding)
 - 미리 계산 불가: n개 문서에 O(n) 추론
 - 검색이 아니라 리랭킹에 사용
 
-최신 리랭커는 32K 토큰 입력을 받으므로, 후보가 512 토큰 구절이 아니라 긴 섹션이나 짧은 문서일 수 있다: Cohere Rerank 4(Fast·Pro), Voyage rerank-3·rerank-3-lite(2026년 9월 30일, 100만 토큰당 $0.05·$0.02), 그리고 Qwen3-Reranker-8B·Qwen3-VL-Reranker(Apache 2.0, 멀티모달) 같은 오픈 가중치 옵션. [리랭킹 전략](https://github.com/ombharatiya/ai-system-design-guide/blob/main/06-retrieval-systems/06-reranking-strategies.md)을 참고하라.
+최신 리랭커는 32K 토큰 입력을 받으므로, 후보가 512 토큰 구절이 아니라 긴 섹션이나 짧은 문서일 수 있다: Cohere Rerank 4(Fast·Pro), Voyage rerank-3·rerank-3-lite(2026년 9월 30일, 100만 토큰당 $0.05·$0.02), 그리고 Qwen3-Reranker-8B·Qwen3-VL-Reranker(Apache 2.0, 멀티모달) 같은 오픈 가중치 옵션. [리랭킹 전략](../06-retrieval-systems/06-reranking-strategies.md)을 참고하라.
 
 ---
 

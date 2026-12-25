@@ -73,7 +73,7 @@ LLM 추론은 단일 연산이 아니라 뚜렷이 다른 두 연산 단계로 �
 
 **FP4(NVIDIA Blackwell·Rubin의 NVFP4, AMD·Blackwell의 MXFP4)**는 2026년 대표 서빙 정밀도: FP4 가중치 + FP8 KV 캐시. NVIDIA는 Vera Rubin NVL72를 랙당 3,600 PFLOPS NVFP4로 평가하고, MLPerf Inference v6.1은 FP8→FP4 제출을 봤다.
 
-**시니어급 뉘앙스**: 정밀도는 이제 비트폭이 아니라 커널·하드웨어 결정이다. Nemotron 3.5 Lightning용 NVIDIA 자체 Dynamo 레시피는 Marlin 커널에서 BF16이 NVFP4보다 80%, CuTeDSL에서 12% 빠르다고 측정했다. 서빙 프레임워크는 블록별·텐서별 동적 스케일링으로 이상치가 모델을 저하시키지 않게 하지만, FP4가 빠른지는 실제로 돌리는 엔진 버전·커널 백엔드에 달렸다. [양자화 심층 분석](https://github.com/ombharatiya/ai-system-design-guide/blob/main/03-training-and-adaptation/07-quantization-deep-dive.md) 참고.
+**시니어급 뉘앙스**: 정밀도는 이제 비트폭이 아니라 커널·하드웨어 결정이다. Nemotron 3.5 Lightning용 NVIDIA 자체 Dynamo 레시피는 Marlin 커널에서 BF16이 NVFP4보다 80%, CuTeDSL에서 12% 빠르다고 측정했다. 서빙 프레임워크는 블록별·텐서별 동적 스케일링으로 이상치가 모델을 저하시키지 않게 하지만, FP4가 빠른지는 실제로 돌리는 엔진 버전·커널 백엔드에 달렸다. [양자화 심층 분석](../03-training-and-adaptation/07-quantization-deep-dive.md) 참고.
 
 ---
 

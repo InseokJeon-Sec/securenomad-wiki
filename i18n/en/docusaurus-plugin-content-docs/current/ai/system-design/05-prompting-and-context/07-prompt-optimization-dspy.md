@@ -8,7 +8,7 @@ description: "Korean-site mirror of the original English chapter from Om Bharati
 Original (English) from [ai-system-design-guide](https://github.com/ombharatiya/ai-system-design-guide/blob/main/05-prompting-and-context/07-prompt-optimization-dspy.md) by Om Bharatiya — MIT License, © 2026 Om Bharatiya. Reproduced with attribution; see [About · Source · License](../index.md). Snapshot: upstream `ed955b2` (2026-10-09). Links to not-yet-mirrored chapters point to the original repository.
 :::
 
-Prompting has moved from the "Hand-tuning" era to the "Programmatic" era. **DSPy (Declarative Self-improving Language Programs)** is the de-facto standard for building LLM pipelines where prompts are optimized automatically by algorithms. The current release is DSPy 3.4.0 (September 25, 2026), and the 3.x line has shifted the emphasis from optimizing prompt text (MIPROv2) to optimizing with reflection and program structure (GEPA, and Flex in 3.3). The framework deep dive is in [DSPy](https://github.com/ombharatiya/ai-system-design-guide/blob/main/09-frameworks-and-tools/05-dspy.md); this chapter covers the prompting ideas.
+Prompting has moved from the "Hand-tuning" era to the "Programmatic" era. **DSPy (Declarative Self-improving Language Programs)** is the de-facto standard for building LLM pipelines where prompts are optimized automatically by algorithms. The current release is DSPy 3.4.0 (September 25, 2026), and the 3.x line has shifted the emphasis from optimizing prompt text (MIPROv2) to optimizing with reflection and program structure (GEPA, and Flex in 3.3). The framework deep dive is in [DSPy](../09-frameworks-and-tools/05-dspy.md); this chapter covers the prompting ideas.
 
 ## Table of Contents
 

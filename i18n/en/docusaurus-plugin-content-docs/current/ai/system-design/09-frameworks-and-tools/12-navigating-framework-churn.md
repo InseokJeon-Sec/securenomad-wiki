@@ -199,7 +199,7 @@ When you do have to move a real codebase forward:
 1. **Upgrade in a branch, lockfile first**, one major step at a time (0.10 to 0.11 to 0.12), not many at once.
 2. **Run the official codemod** where one exists (`llamaindex-cli upgrade`), then let deprecation warnings and import errors drive the worklist.
 3. **Lean on bridge packages** (`langchain-classic`, `llama-index-legacy`) to keep the app running while you migrate incrementally instead of big-bang. Upgrade a framework's partner package together with the provider SDK and the model ID it must support, not one at a time.
-4. **Confirm behavior with an eval harness**, not just that imports resolve. A migration that compiles but quietly changes retrieval quality or agent success rate is a regression you want caught before production. See [LLM Evaluation](https://github.com/ombharatiya/ai-system-design-guide/blob/main/14-evaluation-and-observability/01-llm-evaluation.md).
+4. **Confirm behavior with an eval harness**, not just that imports resolve. A migration that compiles but quietly changes retrieval quality or agent success rate is a regression you want caught before production. See [LLM Evaluation](../14-evaluation-and-observability/01-llm-evaluation.md).
 
 ---
 
@@ -258,5 +258,5 @@ The key is the unit: a lifecycle record per (model, platform, region) pair, not 
 
 ---
 
-*Next: [Document Processing](https://github.com/ombharatiya/ai-system-design-guide/blob/main/10-document-processing/01-ocr-and-layout.md)*
+*Next: [Document Processing](../10-document-processing/01-ocr-and-layout.md)*
 

@@ -136,7 +136,7 @@ flowchart TD
 - 고위험 답 유형(지원 번호, 결제 포털, 로그인 URL)엔 **검증된 연락처 허용목록**: 큐레이션된 레지스트리에서만 답하거나, 거절하고 공식 사이트 링크.
 - **답에 출처 표기**: 연락처 옆에 도메인을 인용해 사용자가 불일치를 포착하게.
 
-검색된 콘텐츠를 통한 간접 프롬프트 인젝션은 [LLM 보안](https://github.com/ombharatiya/ai-system-design-guide/blob/main/12-security-and-access/01-llm-security.md)(영문) 참고.
+검색된 콘텐츠를 통한 간접 프롬프트 인젝션은 [LLM 보안](../12-security-and-access/01-llm-security.md) 참고.
 
 ---
 
@@ -177,4 +177,4 @@ flowchart TD
 
 ---
 
-*이전: [프롬프트 인젝션 방어](https://github.com/ombharatiya/ai-system-design-guide/blob/main/05-prompting-and-context/08-prompt-injection-defense.md)(영문) | 다음: [청킹 전략](02-chunking-strategies.md)*
+*이전: [프롬프트 인젝션 방어](../05-prompting-and-context/08-prompt-injection-defense.md) | 다음: [청킹 전략](02-chunking-strategies.md)*

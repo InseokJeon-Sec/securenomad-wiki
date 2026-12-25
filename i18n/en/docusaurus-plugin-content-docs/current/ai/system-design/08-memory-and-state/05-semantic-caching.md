@@ -118,7 +118,7 @@ It depends on where the cost sits. Prompt caching discounts the repeated input p
 - Redis. "RedisVL: Python Client for Redis Vector Library" (2025)
 - Bang, F. "GPTCache: An Open-Source Semantic Cache for LLM Applications Enabling Faster Answers and Cost Savings" (NLP-OSS 2023)
 - [OpenAI. Prompt caching guide](https://developers.openai.com/api/docs/guides/prompt-caching)
-- See also [FinOps and Token Economics](https://github.com/ombharatiya/ai-system-design-guide/blob/main/11-infrastructure-and-mlops/04-finops-and-token-economics.md) for provider cache pricing.
+- See also [FinOps and Token Economics](../11-infrastructure-and-mlops/04-finops-and-token-economics.md) for provider cache pricing.
 
 ---
 

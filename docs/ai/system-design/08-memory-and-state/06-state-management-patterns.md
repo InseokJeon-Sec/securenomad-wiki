@@ -42,7 +42,7 @@ class AgentState(TypedDict):
 - **노드**: 상태 받아 업데이트 반환하는 함수.
 - **엣지**: 상태 값 기반 다음 노드 결정하는 조건 로직(예: `if state['error'] -> goto 'recovery_node'`).
 
-LangGraph 선두가 좁아짐: CrewAI가 1.14에 체크포인팅 추가, Microsoft Agent Framework이 워크플로 체크포인팅·재연결 백그라운드 응답 배송, Google ADK 2.x가 그래프 워크플로 추가. [LangGraph 오케스트레이션](https://github.com/ombharatiya/ai-system-design-guide/blob/main/09-frameworks-and-tools/02-langgraph-orchestration.md)(영문) 참고.
+LangGraph 선두가 좁아짐: CrewAI가 1.14에 체크포인팅 추가, Microsoft Agent Framework이 워크플로 체크포인팅·재연결 백그라운드 응답 배송, Google ADK 2.x가 그래프 워크플로 추가. [LangGraph 오케스트레이션](../09-frameworks-and-tools/02-langgraph-orchestration.md) 참고.
 
 ---
 
@@ -64,7 +64,7 @@ LangGraph 선두가 좁아짐: CrewAI가 1.14에 체크포인팅 추가, Microso
 | **내구 워크플로 엔진**(Temporal·Durable Functions) | 엔진 이벤트 히스토리 | 재시도·타이머·정확히 한 번 워크플로 로직; 모델·도구 호출이 재시도 정책 있는 액티비티로 | 워크플로 코드 결정성 규칙; 운영할 또 다른 시스템 |
 | **관리형 에이전트 플랫폼**(Claude Managed Agents·OpenAI Agents API·프리뷰 Bedrock Managed Agents) | 제공자 세션 | 운영할 루프·상태 스토어 없음; 버전 에이전트 구성; 세션 예산 | 데이터 거주·보존이 벤더 따름(OpenAI Agents API, 2026-09-10부터 퍼블릭 베타, US 거주만·ZDR 없음); 락인 |
 
-프런티어 랩도 내구 실행 사용(Temporal이 OpenAI 사용 1년 못 돼 60배 보고), 관리형 런타임이 콜드 스타트 공략 중: AWS가 2026-09-18 AgentCore Runtime V2 발표, 원 런타임 대략 5.4-30초 대비 약 2초 P75 콜드 스타트 보고, 훨씬 적은 GB시간에 높은 요율 청구(벤더 보고). 트레이드오프와 자체 구축 vs 임차 면접 질문은 [내구 실행](https://github.com/ombharatiya/ai-system-design-guide/blob/main/07-agentic-systems/11-durable-execution.md)(영문) 참고.
+프런티어 랩도 내구 실행 사용(Temporal이 OpenAI 사용 1년 못 돼 60배 보고), 관리형 런타임이 콜드 스타트 공략 중: AWS가 2026-09-18 AgentCore Runtime V2 발표, 원 런타임 대략 5.4-30초 대비 약 2초 P75 콜드 스타트 보고, 훨씬 적은 GB시간에 높은 요율 청구(벤더 보고). 트레이드오프와 자체 구축 vs 임차 면접 질문은 [내구 실행](../07-agentic-systems/11-durable-execution.md) 참고.
 
 ---
 
@@ -80,7 +80,7 @@ LangGraph 선두가 좁아짐: CrewAI가 1.14에 체크포인팅 추가, Microso
 
 ## 타임 트래블 (상태 재작성)
 
-[Human-in-the-Loop 패턴](https://github.com/ombharatiya/ai-system-design-guide/blob/main/07-agentic-systems/08-human-in-the-loop-patterns.md)(영문)서 다룬 대로, 상태 관리가 **인간 개입** 허용.
+[Human-in-the-Loop 패턴](../07-agentic-systems/08-human-in-the-loop-patterns.md)서 다룬 대로, 상태 관리가 **인간 개입** 허용.
 - 개발자가 세션 히스토리 탐색해 "나쁜 턴" 찾아, 그 특정 타임스탬프서 상태 객체 편집하고 그 지점부터 그래프 **재실행**.
 - **재작성을 편집이 아니라 fork로 취급.** Claude Fable 5.1·Opus 5.5·Sonnet 5.5서 사고 블록이 그를 생성한 정확 프리픽스에 바인딩. 옛 사고 블록이 여전히 붙은 채 편집 체크포인트서 재실행하면 2026-08-31 이후 생성 계정서 400(또는 `drop_block` 베타 옵션 하 블록 드롭). 편집 지점서 fresh 모델 호출로 리플레이, 원 브랜치는 감사 위해 유지.
 
@@ -113,4 +113,4 @@ Opus 5.5가 각 사고 블록을 모델과 그를 생성한 정확 대화 프리
 
 ---
 
-*다음: [섹션 09: 프레임워크와 도구](https://github.com/ombharatiya/ai-system-design-guide/blob/main/09-frameworks-and-tools/01-langchain-deep-dive.md)*
+*다음: [섹션 09: 프레임워크와 도구](../09-frameworks-and-tools/01-langchain-deep-dive.md)*

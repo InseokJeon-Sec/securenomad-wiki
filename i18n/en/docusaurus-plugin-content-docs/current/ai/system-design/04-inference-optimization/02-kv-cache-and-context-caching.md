@@ -90,7 +90,7 @@ Major providers (OpenAI, Anthropic, Google, DeepSeek) offer **Prompt Caching** d
 
 ## KV Compression and Compact Architectures
 
-Beyond dtype (FP8 or 4-bit KV, covered in the [Quantization Deep Dive](https://github.com/ombharatiya/ai-system-design-guide/blob/main/03-training-and-adaptation/07-quantization-deep-dive.md#kv-cache-quantization-the-vram-saver)), there are two families of ways to shrink KV.
+Beyond dtype (FP8 or 4-bit KV, covered in the [Quantization Deep Dive](../03-training-and-adaptation/07-quantization-deep-dive.md)), there are two families of ways to shrink KV.
 
 **1. Architectural (trained into the model, lossless relative to that model).** The 2026 open flagships all ship a non-standard attention or KV scheme:
 
