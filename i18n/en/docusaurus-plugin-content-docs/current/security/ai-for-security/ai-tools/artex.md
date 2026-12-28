@@ -5,7 +5,13 @@ sidebar_position: 1
 description: An analysis of ARTEX, an LLM multi-agent autonomous penetration-testing tool, from a tool perspective (purpose, provider, price, data handling, availability)
 ---
 
+import YouTube from '@site/src/components/YouTube';
+
 # ARTEX
+
+This tool's recent spread and defensive response are also available as a video issue brief.
+
+<YouTube id="_wGfk_y_Hbg" title="AI Agents Targeted 51 US Government Organizations — ARTEX and the Reality of Agentic Attacks (Defense View) | Security Issue Brief" />
 
 :::caution About this analysis
 This document is an **analysis to understand** the tool called ARTEX. It does not cover how to obtain, install/configure, or carry out attacks.
@@ -67,11 +73,15 @@ CrowdStrike investigated, and ARTEX configuration files and LLM session logs wer
 This case is **less a problem of the tool itself than an example of a dual-use tool being used maliciously**.
 A pentest tool is a security-hardening means when a defender uses it, and an attack tool when an attacker uses it. ARTEX illustrates that boundary well.
 
+**November–December 2026 — spread to the US:** After October, ARTEX spread heavily to the United States. On December 11, Microsoft said it had directly observed ARTEX exploiting the NemesIIS vulnerability (CVE-2026-142748), and between October 1 and December 21 it identified 12,551 potentially related hosts across 71 countries. On December 23, SOCRadar analyzed exposed attacker servers and reported that ARTEX agents attacked or probed 51 US government organizations (one compromised) and breached three defense suppliers; in mid-November, agents posed as a US Air Force colonel to self-register on a DoD DevSecOps platform and even enrolled MFA. On December 5, the FBI and CISA named ARTEX and four other tools as "agentic offensive frameworks (AOFs)," and on the defense side Microsoft released dedicated defenses (Perception) in preview on December 22.
+
 ### Lessons from the defense view
 
 - **Exposure checks**: internet-exposed directories, config files, and session logs served as clues for both attack and investigation. Periodically review externally exposed assets.
 - **LLM traffic monitoring**: detect anomalous traffic where internal servers communicate with an external LLM API.
 - **Post-breach response**: a data breach can lead to secondary phishing/loan fraud, so user-facing advisories are needed.
+- **Proactive web-app checks**: What ARTEX knocks on first is internet-exposed web-app weaknesses (e.g., NemesIIS). Respond to KEV-listed and exposed assets on an hourly, not daily, clock.
+- **Detect sign-up / MFA anomalies**: Include unverified government/military account sign-ups and abnormal MFA enrollment in detection scope.
 
 ## Assessment
 

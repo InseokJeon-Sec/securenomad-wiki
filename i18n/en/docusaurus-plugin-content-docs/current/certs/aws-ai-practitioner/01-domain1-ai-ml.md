@@ -67,6 +67,10 @@ A cycle: data collection → preprocessing → feature engineering → model tra
 
 ## 1.4 AWS AI/ML service map — memorize by "what it does"
 
+This section is also available as a video (EP4 · managed services).
+
+<YouTube id="70Xeocq5Fco" title="You Don't Have to Build the Model — AWS Managed AI Services Map | AWS AI First Steps (AIF-C01) EP4" />
+
 ### Turnkey AI services (you don't build a model)
 
 | Service | Purpose |
