@@ -103,6 +103,31 @@ This section is also available as a video (EP4 · managed services).
 - **ML is overkill when**: a simple deterministic rule solves it, there's no data or the data quality is low, or 100% explainability is legally required but only an opaque model is feasible.
 - Choose by weighing the trade-offs among **cost, accuracy, explainability, and latency**.
 
+## 1.6 Model evaluation — the accuracy trap and precision/recall/F1
+
+This section is also available as a video (EP5 · model evaluation).
+
+<YouTube id="10cw235v17k" title="Accuracy 99% but Useless? — Precision, Recall, and F1 Made Simple | AWS AI First Steps (AIF-C01) EP5" />
+
+**Looking only at accuracy deceives you.** On imbalanced data with 1% cancer patients / 99% healthy, a model that always predicts "healthy" still scores 99% accuracy — yet catches zero cancer patients. So imbalanced cases need other metrics.
+
+Every classification metric comes from the **confusion matrix** (a 2×2 of predicted × actual).
+
+| | Actual positive | Actual negative |
+| --- | --- | --- |
+| Predicted positive | TP (true positive) | FP (false positive · false alarm) |
+| Predicted negative | FN (false negative · miss) | TN (true negative) |
+
+- **Precision** = TP / (TP+FP) — of what was predicted positive, how much is truly positive. Matters when you want to **reduce false alarms (FP)** (e.g., a spam filter — flagging an important mail as spam is bad).
+- **Recall** = TP / (TP+FN) — of the true positives, how many were actually caught. Matters when you want to **reduce misses (FN)** (e.g., cancer diagnosis — missing a patient is critical).
+- **F1 = the harmonic mean of precision and recall.** If either is low, F1 drops sharply (precision 100 · recall 0 gives F1 near 0), filtering out models good at only one. Use it when both matter and you want balance.
+
+Also: **regression** uses error metrics (MAE·RMSE, lower is better); **generative AI** uses similarity metrics (BLEU·ROUGE) plus still-important human evaluation. And above any technical metric, **business value** (cost, latency, ROI, satisfaction) is the final criterion.
+
+:::tip[Situation → metric]
+Balanced data → accuracy / miss is critical (cancer, fraud) → recall / false alarms are costly (spam) → precision / balance of both → F1 / numeric prediction → MAE·RMSE / final call → business value.
+:::
+
 ---
 
 ## Practice questions (Domain 1)
